@@ -1,0 +1,205 @@
+/* =========================================================
+   메인(index.html) 전용 CSS
+   PC: 01-main-pc-design / 모바일: 02-main-mobile-design
+   ========================================================= */
+
+/* ---------- 메인 배너 슬라이드 ---------- */
+.banner { position: relative; height: 560px; overflow: hidden; }
+.banner-slides { display: grid; height: 100%; }
+.slide {
+  grid-area: 1 / 1;
+  position: relative;
+  opacity: 0; visibility: hidden;
+  transition: opacity .35s ease, visibility .35s;
+}
+.slide.is-active { opacity: 1; visibility: visible; }
+.slide-img { display: block; }
+.slide-img, .slide-img img, .slide .ph { position: absolute; inset: 0; width: 100%; height: 100%; }
+.slide-img img { object-fit: cover; object-position: center top; }
+.slide .ph { justify-content: flex-end; padding-right: max(24px, calc((100% - 1200px) / 2)); font-size: 18px; }
+.slide-body {
+  position: relative; height: 100%;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.slide-card {
+  width: min(580px, 100%);
+  background: var(--white); border-radius: var(--radius);
+  padding: 44px 44px 48px;
+  display: flex; flex-direction: column; gap: 16px;
+}
+.slide-eyebrow { font-size: 16px; font-weight: 700; color: var(--sub); }
+.slide-title { font-size: 38px; line-height: 1.3; }
+.slide-btn { align-self: flex-start; margin-top: 8px; padding: 14px 28px; font-size: 17px; }
+
+.banner-ctrl {
+  position: absolute; left: 0; right: 0; bottom: 32px;
+  display: flex; justify-content: center; align-items: center; gap: 16px;
+}
+.arrow-btn {
+  width: 44px; height: 44px; border: 0; border-radius: var(--radius);
+  background: var(--white); color: var(--blue); font-size: 20px; line-height: 1;
+  transition: background-color var(--speed), color var(--speed);
+}
+.arrow-btn:hover, .arrow-btn:active { background: var(--blue); color: var(--white); }
+.dots { display: flex; align-items: center; gap: 0; }
+.dot { width: auto; height: 24px; padding: 0 4px; border: 0; background: none; display: flex; align-items: center; }
+.dot span {
+  display: block; width: 8px; height: 8px; border-radius: 4px; background: var(--white);
+  transition: width var(--speed), background-color var(--speed);
+}
+.dot[aria-current="true"] span { width: 28px; background: var(--blue); }
+
+/* ---------- 제품 바로가기 ---------- */
+.shortcut-inner { padding: 48px 0; display: flex; flex-direction: column; gap: 20px; }
+.shortcut h2 { font-size: 24px; }
+.shortcut-grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 10px; }
+.shortcut-grid a {
+  min-height: 64px; padding: 6px;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--white);
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  font-size: 17px; line-height: 1.3; font-weight: 700;
+  transition: background-color var(--speed), color var(--speed), border-color var(--speed);
+}
+.shortcut-grid a.two-line { font-size: 15px; }
+.shortcut-grid a:hover, .shortcut-grid a:active { background: var(--blue); border-color: var(--blue); color: var(--white); }
+
+/* ---------- 최근 사례 ---------- */
+.cases-inner { padding: 72px 0 120px; display: flex; flex-direction: column; gap: 32px; }
+.cases-head { display: flex; align-items: baseline; justify-content: space-between; }
+.cases-head h2 { font-size: 30px; }
+.cases-count { display: none; color: var(--sub); font-weight: 700; }
+.cases-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.case-card {
+  border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+  background: var(--white); display: flex; flex-direction: column;
+}
+.case-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.case-body { padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 10px; }
+.tag {
+  align-self: flex-start; background: var(--gray); color: var(--blue);
+  border-radius: var(--radius); padding: 3px 12px; font-size: 14px; font-weight: 700;
+}
+.case-body h3 { font-size: 20px; }
+.cases-ctrl { display: none; }
+.cases-more { align-self: center; margin-top: 8px; padding: 16px 44px; font-size: 17px; }
+
+/* ---------- 견적 안내 ---------- */
+.quote { background: var(--gray); }
+.quote-inner { padding: 120px 0; display: flex; flex-direction: column; gap: 32px; }
+.quote h2 { font-size: 30px; }
+.quote-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; align-items: start; }
+.steps { display: flex; flex-direction: column; gap: 16px; }
+.step { background: var(--white); border-radius: var(--radius); padding: 24px 28px; display: flex; gap: 24px; align-items: center; }
+.step-no { flex: none; white-space: nowrap; font-size: 28px; font-weight: 700; }
+.step-title { font-size: 18px; font-weight: 700; }
+.step-desc { color: var(--sub); }
+.checklist { background: var(--white); border-radius: var(--radius); padding: 32px; display: flex; flex-direction: column; gap: 16px; }
+.checklist h3 { font-size: 22px; }
+.check-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.check {
+  border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 14px 16px; display: flex; gap: 10px; align-items: center; cursor: pointer;
+  transition: border-color var(--speed);
+}
+.check:hover { border-color: var(--blue); }
+.check:has(input:focus-visible) { outline: 2px solid var(--blue); outline-offset: 2px; }
+.check input { width: 18px; height: 18px; margin: 0; flex: none; accent-color: var(--blue); }
+.check input:focus-visible { outline: none; }
+.call-btn { margin-top: 8px; min-height: 60px; padding: 8px 16px; font-size: 19px; }
+
+/* ---------- 회사 한눈에 ---------- */
+.about-band { background: var(--blue); color: var(--white); }
+.about-band-inner { padding: 48px 0; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.about-band-title { font-size: 22px; font-weight: 700; }
+.about-band-tags { display: flex; gap: 12px; flex-wrap: wrap; }
+.about-band-tags span { background: var(--gray); color: var(--blue); border-radius: var(--radius); padding: 6px 18px; font-weight: 700; }
+.about-band-link {
+  color: var(--white); font-weight: 700;
+  text-decoration: underline 1px transparent; text-underline-offset: 4px;
+  transition: text-decoration-color var(--speed);
+}
+.about-band-link:hover, .about-band-link:active { color: var(--white); text-decoration-color: var(--white); }
+
+/* =========================================================
+   태블릿 (768~1199px): PC 배치를 화면 폭에 맞춰 줄임
+   ========================================================= */
+@media (max-width: 1199px) {
+  .banner { height: 480px; }
+  .slide-title { font-size: 34px; }
+  .shortcut-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .cases-list { gap: 20px; }
+  .quote-inner { padding: 96px 0; }
+}
+@media (max-width: 1023px) {
+  .quote-grid { gap: 20px; }
+  .step { padding: 20px; gap: 16px; }
+  .checklist { padding: 24px; }
+  .check-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* =========================================================
+   모바일 (767px 이하): 02-main-mobile-design 배치
+   ========================================================= */
+@media (max-width: 767px) {
+  /* 배너: 사진 위, 글 아래 */
+  .banner { height: auto; overflow: visible; }
+  .slide-img, .slide .ph { position: relative; height: auto; aspect-ratio: 3 / 2; }
+  .slide-img img { position: absolute; inset: 0; object-position: center; }
+  .slide .ph { justify-content: center; padding: 12px; font-size: 15px; }
+  .slide-body { width: 100%; height: auto; display: block; }
+  .slide-card { width: 100%; border-radius: 0; padding: 24px 24px 12px; gap: 12px; }
+  .slide-eyebrow { font-size: 15px; }
+  .slide-title { font-size: 26px; }
+  .slide-btn { align-self: stretch; margin-top: 4px; min-height: 52px; padding: 8px 16px; }
+  .banner-ctrl { position: static; gap: 14px; padding: 0 24px 28px; }
+  .arrow-btn { border: 1px solid var(--line); }
+  .dot span { background: var(--line); }
+  .dot[aria-current="true"] span { width: 24px; }
+
+  /* 제품 바로가기: 회색 구역, 2칸 × 5줄 */
+  .shortcut { background: var(--gray); }
+  .shortcut-inner { width: 100%; padding: 40px 24px; gap: 16px; }
+  .shortcut h2 { font-size: 20px; }
+  .shortcut-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .shortcut-grid a, .shortcut-grid a.two-line { min-height: 52px; font-size: 16px; }
+  .shortcut-grid br { display: none; }
+
+  /* 최근 사례: 옆으로 넘기는 슬라이드 */
+  .cases-inner { width: 100%; padding: 64px 0; gap: 20px; }
+  .cases-head { padding: 0 24px; }
+  .cases-head h2 { font-size: 24px; }
+  .cases-count { display: block; }
+  .cases-list {
+    display: flex; gap: 16px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 24px;
+    padding: 0 24px; scrollbar-width: none;
+  }
+  .cases-list::-webkit-scrollbar { display: none; }
+  .case-card { flex: 0 0 min(300px, calc(100vw - 72px)); scroll-snap-align: start; }
+  .case-body { padding: 16px 20px 20px; gap: 8px; }
+  .tag { padding: 2px 10px; }
+  .case-body h3 { font-size: 18px; }
+  .cases-ctrl { display: flex; justify-content: center; align-items: center; gap: 14px; }
+  .cases-more { align-self: stretch; margin: 0 24px; min-height: 52px; padding: 8px 16px; }
+
+  /* 견적 안내: 한 줄로 쌓기 */
+  .quote-inner { width: 100%; padding: 64px 24px; gap: 12px; }
+  .quote h2 { font-size: 24px; margin-bottom: 8px; }
+  .quote-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .steps { gap: 12px; }
+  .step { padding: 18px 20px; gap: 16px; }
+  .step-no { font-size: 24px; }
+  .step-title { font-size: 17px; }
+  .step-desc { font-size: 15px; }
+  .checklist { margin-top: 8px; padding: 24px 20px; gap: 8px; }
+  .checklist h3 { font-size: 19px; margin-bottom: 4px; }
+  .check-grid { gap: 8px; }
+  .check { padding: 12px 14px; }
+  .call-btn { min-height: 56px; font-size: 17px; }
+
+  /* 회사 한눈에: 세로로 쌓기 */
+  .about-band-inner { width: 100%; padding: 40px 24px; flex-direction: column; align-items: flex-start; gap: 14px; }
+  .about-band-title { font-size: 19px; }
+  .about-band-tags { gap: 8px; }
+  .about-band-tags span { padding: 4px 14px; }
+}

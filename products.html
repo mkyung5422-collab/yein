@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- 핀치줌을 막지 않도록 user-scalable, maximum-scale은 넣지 않음 -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제품보기 | 예인디자인</title>
+<meta name="claude:search" content="춘천 간판·인쇄 업체 예인디자인 리뉴얼 사이트의 제품보기 페이지 코딩본입니다. 간판, 현수막, 배너 등 10가지 제품 탭과 하위 탭으로 사례 카드를 보고, 옆의 견적 상자에서 견적 받는 방법과 전화 상담 버튼을 확인합니다.">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/sub.css">
+<link rel="stylesheet" href="css/products.css">
+</head>
+<body data-page="products">
+
+<!-- ===================== 헤더 (공통) ===================== -->
+<header class="header" id="header">
+  <div class="header-inner wrap">
+    <a class="logo" href="index.html" aria-label="예인디자인 홈"><img src="images/logo.png" alt="예인디자인 Since 1995" width="151" height="48"></a>
+
+    <nav class="gnb" aria-label="상단 메뉴">
+      <ul class="gnb-list">
+        <li class="gnb-item">
+          <a class="gnb-top" href="about.html" data-page="about">회사소개</a>
+          <ul class="gnb-sub">
+            <li><a href="about.html#greeting">인사말</a></li>
+            <li><a href="about.html#business">주요업무</a></li>
+            <li><a href="about.html#equipment">보유장비</a></li>
+            <li><a href="about.html#certificate">증명서</a></li>
+            <li><a href="about.html#location">오시는길</a></li>
+          </ul>
+        </li>
+        <li class="gnb-item">
+          <a class="gnb-top" href="products.html" data-page="products">제품보기</a>
+          <ul class="gnb-sub">
+            <li><a href="products.html#sign">간판</a></li>
+            <li><a href="products.html#placard">현수막</a></li>
+            <li><a href="products.html#banner">배너</a></li>
+            <li><a href="products.html#picket">피켓</a></li>
+            <li><a href="products.html#board">현황판/게시판</a></li>
+            <li><a href="products.html#tinting">썬팅</a></li>
+            <li><a href="products.html#vehicle">차량광고</a></li>
+            <li><a href="products.html#print">인쇄물</a></li>
+            <li><a href="products.html#promotion">판촉물/선거홍보</a></li>
+            <li><a href="products.html#rental">임대제품</a></li>
+          </ul>
+        </li>
+        <li class="gnb-item">
+          <a class="gnb-top" href="proof.html" data-page="proof">시안확인</a>
+        </li>
+        <li class="gnb-item">
+          <a class="gnb-top" href="card-paper.html" data-page="card-paper">명함재질</a>
+          <ul class="gnb-sub">
+            <li><a href="card-paper.html#normal">일반 명함</a></li>
+            <li><a href="card-paper.html#import">수입지 명함</a></li>
+            <li><a href="card-paper.html#card">카드명함</a></li>
+          </ul>
+        </li>
+        <li class="gnb-item">
+          <a class="gnb-top" href="event.html" data-page="event">이벤트</a>
+        </li>
+        <li class="gnb-item">
+          <a class="gnb-top" href="community.html" data-page="community">커뮤니티</a>
+          <ul class="gnb-sub">
+            <li><a href="community.html#notice">공지사항</a></li>
+            <li><a href="community.html#archive">자료실</a></li>
+            <li><a href="community.html#online">온라인 접수</a></li>
+            <li><a href="community.html#qna">Q&amp;A</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+
+    <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="m-nav">
+      <svg class="icon-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B2F4E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B2F4E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <!-- PC 하위 메뉴 패널 바탕 -->
+  <div class="mega-bg" aria-hidden="true"></div>
+
+  <!-- 모바일 메뉴 -->
+  <nav class="m-nav" id="m-nav" aria-label="모바일 메뉴">
+    <ul>
+      <li><a href="about.html" data-page="about"><span class="label">회사소개</span><span class="arrow" aria-hidden="true">›</span></a></li>
+      <li><a href="products.html" data-page="products"><span class="label">제품보기</span><span class="arrow" aria-hidden="true">›</span></a></li>
+      <li><a href="proof.html" data-page="proof"><span class="label">시안확인</span><span class="arrow" aria-hidden="true">›</span></a></li>
+      <li><a href="card-paper.html" data-page="card-paper"><span class="label">명함재질</span><span class="arrow" aria-hidden="true">›</span></a></li>
+      <li><a href="event.html" data-page="event"><span class="label">이벤트</span><span class="arrow" aria-hidden="true">›</span></a></li>
+      <li><a href="community.html" data-page="community"><span class="label">커뮤니티</span><span class="arrow" aria-hidden="true">›</span></a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="products">
+
+  <!-- ===================== 페이지 타이틀 + 안내 문구 ===================== -->
+  <section class="page-title">
+    <div class="page-title-inner wrap">
+      <h1>제품보기</h1>
+      <p class="page-desc">10가지 제품 종류별로 사례를 보실 수 있습니다</p>
+    </div>
+  </section>
+
+  <!-- ===================== 탭 10개 + 하위 탭 + 사례 카드 + 견적 기준 ===================== -->
+  <section>
+    <div class="prod-inner wrap">
+      <div class="tabs" role="tablist" aria-label="제품 종류">
+        <button class="tab" role="tab" id="tab-sign" aria-controls="panel-sign" data-hash="sign" type="button"><span class="tab-text" data-text="간판"><span>간판</span></span></button>
+        <button class="tab" role="tab" id="tab-placard" aria-controls="panel-placard" data-hash="placard" type="button"><span class="tab-text" data-text="현수막"><span>현수막</span></span></button>
+        <button class="tab" role="tab" id="tab-banner" aria-controls="panel-banner" data-hash="banner" type="button"><span class="tab-text" data-text="배너"><span>배너</span></span></button>
+        <button class="tab" role="tab" id="tab-picket" aria-controls="panel-picket" data-hash="picket" type="button"><span class="tab-text" data-text="피켓"><span>피켓</span></span></button>
+        <button class="tab" role="tab" id="tab-board" aria-controls="panel-board" data-hash="board" type="button"><span class="tab-text" data-text="현황판/게시판"><span>현황판/<br class="pc-br">게시판</span></span></button>
+        <button class="tab" role="tab" id="tab-tinting" aria-controls="panel-tinting" data-hash="tinting" type="button"><span class="tab-text" data-text="썬팅"><span>썬팅</span></span></button>
+        <button class="tab" role="tab" id="tab-vehicle" aria-controls="panel-vehicle" data-hash="vehicle" type="button"><span class="tab-text" data-text="차량광고"><span>차량광고</span></span></button>
+        <button class="tab" role="tab" id="tab-print" aria-controls="panel-print" data-hash="print" type="button"><span class="tab-text" data-text="인쇄물"><span>인쇄물</span></span></button>
+        <button class="tab" role="tab" id="tab-promotion" aria-controls="panel-promotion" data-hash="promotion" type="button"><span class="tab-text" data-text="판촉물/선거홍보"><span>판촉물/<br class="pc-br">선거홍보</span></span></button>
+        <button class="tab" role="tab" id="tab-rental" aria-controls="panel-rental" data-hash="rental" type="button"><span class="tab-text" data-text="임대제품"><span>임대제품</span></span></button>
+      </div>
+
+      <div class="prod-layout">
+        <div class="prod-panels">
+          <div class="tab-panel" role="tabpanel" id="panel-sign" aria-labelledby="tab-sign" tabindex="0">
+            <div class="subtabs" role="group" aria-label="간판 하위 탭">
+              <button class="subtab" type="button" aria-pressed="true" data-sub="간판"><span class="tab-text" data-text="간판"><span>간판</span></span></button>
+              <button class="subtab" type="button" aria-pressed="false" data-sub="입간판"><span class="tab-text" data-text="입간판"><span>입간판</span></span></button>
+              <button class="subtab" type="button" aria-pressed="false" data-sub="표찰/현판"><span class="tab-text" data-text="표찰/현판"><span>표찰/현판</span></span></button>
+              <button class="subtab" type="button" aria-pressed="false" data-sub="아크릴/포맥스"><span class="tab-text" data-text="아크릴/포맥스"><span>아크릴/포맥스</span></span></button>
+            </div>
+            <div class="case-grid">
+              <article class="case-card" data-sub="간판"><img src="images/case-tennis-j.jpg" alt="테니스제이 간판 사례" width="800" height="600" loading="lazy"><div class="case-body"><h3>테니스제이</h3><div class="case-year">2023</div></div></article>
+              <article class="case-card" data-sub="간판"><img src="images/case-d-day.jpg" alt="디-데이 간판 간판 사례" width="800" height="600" loading="lazy"><div class="case-body"><h3>디-데이 간판</h3><div class="case-year">2023</div></div></article>
+              <article class="case-card" data-sub="간판"><img src="images/case-park-prugio-daycare.jpg" alt="파크푸르지오 어린이집 간판 사례" width="800" height="600" loading="lazy"><div class="case-body"><h3>파크푸르지오 어린이집</h3><div class="case-year">2023</div></div></article>
+              <article class="case-card" data-sub="간판"><img src="images/case-jeil-law.jpg" alt="제일법무사 사무소 간판 사례" width="800" height="600" loading="lazy"><div class="case-body"><h3>제일법무사 사무소</h3><div class="case-year">2023</div></div></article>
+              <article class="case-card" data-sub="간판"><img src="images/case-hyo-taekwondo.jpg" alt="효 태권도 간판 사례" width="800" height="600" loading="lazy"><div class="case-body"><h3>효 태권도</h3><div class="case-year">2016</div></div></article>
+              <article class="case-card" data-sub="간판"><img src="images/case-toast-mom.jpg" alt="토스트맘 간판 사례" width="800" height="600" loading="lazy"><div class="case-body"><h3>토스트맘</h3><div class="case-year">2016</div></div></article>
+            </div>
+            <p class="case-empty" hidden>간판 사례: 확인 필요</p>
+            <!-- "사례 더 보기"가 이어질 페이지가 아직 없음 → 확인 필요 -->
+            <a class="btn case-more" href="#">사례 더 보기</a>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-placard" aria-labelledby="tab-placard" tabindex="0" hidden>
+            <!-- 현수막 탭: 시안에 사례 없음 → 탭별 사례 확인 필요 -->
+            <div class="subtabs" role="group" aria-label="현수막 하위 탭">
+              <button class="subtab" type="button" aria-pressed="true" data-sub="일반현수막"><span class="tab-text" data-text="일반현수막"><span>일반현수막</span></span></button>
+              <button class="subtab" type="button" aria-pressed="false" data-sub="대형현수막"><span class="tab-text" data-text="대형현수막"><span>대형현수막</span></span></button>
+            </div>
+            <div class="case-grid">
+              <article class="case-card" data-sub="일반현수막"><img src="images/case-soyang-skywalk.jpg" alt="소양강 스카이 워크 현수막 사례" width="800" height="600" loading="lazy"><div class="case-body"><h3>소양강 스카이 워크</h3><div class="case-year">연도 확인 필요</div></div></article>
+            </div>
+            <p class="case-empty" hidden>현수막 사례: 확인 필요</p>
+            <!-- "사례 더 보기"가 이어질 페이지가 아직 없음 → 확인 필요 -->
+            <a class="btn case-more" href="#">사례 더 보기</a>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-banner" aria-labelledby="tab-banner" tabindex="0" hidden>
+            <!-- 배너 탭: 시안에 사례 없음 → 탭별 사례 확인 필요 -->
+            <div class="subtabs" role="group" aria-label="배너 하위 탭">
+              <button class="subtab" type="button" aria-pressed="true" data-sub="배너"><span class="tab-text" data-text="배너"><span>배너</span></span></button>
+              <button class="subtab" type="button" aria-pressed="false" data-sub="실사출력"><span class="tab-text" data-text="실사출력"><span>실사출력</span></span></button>
+            </div>
+            <div class="case-grid">
+
+            </div>
+            <p class="case-empty" hidden>배너 사례: 확인 필요</p>
+            <!-- "사례 더 보기"가 이어질 페이지가 아직 없음 → 확인 필요 -->
+            <a class="btn case-more" href="#">사례 더 보기</a>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-picket" aria-labelledby="tab-picket" tabindex="0" hidden>
+            <!-- 피켓 탭: 시안에 사례 없음 → 탭별 사례 확인 필요 -->
+            <div class="case-grid">
+
+            </div>
+            <p class="case-empty" hidden>피켓 사례: 확인 필요</p>
+            <!-- "사례 더 보기"가 이어질 페이지가 아직 없음 → 확인 필요 -->
+            <a class="btn case-more" href="#">사례 더 보기</a>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-board" aria-labelledby="tab-board" tabindex="0" hidden>
+            <!-- 현황판/게시판 탭: 시안에 사례 없음 → 탭별 사례 확인 필요 -->
+            <div class="case-grid">
+
+            </div>
+            <p class="case-empty" hidden>현황판/게시판 사례: 확인 필요</p>
+            <!-- "사례 더 보기"가 이어질 페이지가 아직 없음 → 확인 필요 -->
+            <a class="btn case-more" href="#">사례 더 보기</a>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-tinting" aria-labelledby="tab-tinting" tabindex="0" hidden>
+            <!-- 썬팅 탭: 시안에 사례 없음 → 탭별 사례 확인 필요 -->
+            <div class="case-grid">
+              <article class="case-card" data-sub=""><img src="images/case-neulpureun-daycare.jpg" alt="늘푸른 상리 어린이집 썬팅 사례" width="800" height="600" loading="lazy"><div class="case-body"><h3>늘푸른 상리 어린이집</h3><div class="case-year">연도 확인 필요</div></div></article>
+            </div>
+            <p class="case-empty" hidden>썬팅 사례: 확인 필요</p>
+            <!-- "사례 더 보기"가 이어질 페이지가 아직 없음 → 확인 필요 -->
+            <a class="btn case-more" href="#">사례 더 보기</a>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-vehicle" aria-labelledby="tab-vehicle" tabindex="0" hidden>
+            <!-- 차량광고 탭: 시안에 사례 없음 → 탭별 사례 확인 필요 -->
+            <div class="subtabs" role="group" aria-label="차량광고 하위 탭">
+              <button class="subtab" type="button" aria-pressed="true" data-sub="일반차량광고"><span class="tab-text" data-text="일반차량광고"><span>일반차량광고</span></span></button>
+              <button class="subtab" type="button" aria-pressed="false" data-sub="특수랩핑"><span class="tab-text" data-text="특수랩핑"><span>특수랩핑</span></span></button>
+            </div>
+            <div class="case-grid">
+
+            </div>
+            <p class="case-empty" hidden>차량광고 사례: 확인 필요</p>
+            <!-- "사례 더 보기"가 이어질 페이지가 아직 없음 → 확인 필요 -->
+            <a class="btn case-more" href="#">사례 더 보기</a>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-print" aria-labelledby="tab-print" tabindex="0" hidden>
+            <!-- 인쇄물 탭: 시안에 사례 없음 → 탭별 사례 확인 필요 -->
+            <div class="subtabs" role="group" aria-label="인쇄물 하위 탭">
+              <button class="subtab" type="button" aria-pressed="true" data-sub="명함"><span class="tab-text" data-text="명함"><span>명함</span></span></button>
+              <button class="subtab" type="button" aria-pressed="false" data-sub="봉투"><span class="tab-text" data-text="봉투"><span>봉투</span></span></button>
+              <button class="subtab" type="button" aria-pressed="false" data-sub="스티커"><span class="tab-text" data-text="스티커"><span>스티커</span></span></button>
+              <button class="subtab" type="button" aria-pressed="false" data-sub="전단지"><span class="tab-text" data-text="전단지"><span>전단지</span></span></button>
+              <button class="subtab" type="button" aria-pressed="false" data-sub="포스터"><span class="tab-text" data-text="포스터"><span>포스터</span></span></button>
+              <button class="subtab" type="button" aria-pressed="false" data-sub="리플렛/팜플렛"><span class="tab-text" data-text="리플렛/팜플렛"><span>리플렛/팜플렛</span></span></button>
+              <button class="subtab" type="button" aria-pressed="false" data-sub="초대장/청첩장"><span class="tab-text" data-text="초대장/청첩장"><span>초대장/청첩장</span></span></button>
+            </div>
+            <div class="case-grid">
+
+            </div>
+            <p class="case-empty" hidden>인쇄물 사례: 확인 필요</p>
+            <!-- "사례 더 보기"가 이어질 페이지가 아직 없음 → 확인 필요 -->
+            <a class="btn case-more" href="#">사례 더 보기</a>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-promotion" aria-labelledby="tab-promotion" tabindex="0" hidden>
+            <!-- 판촉물/선거홍보 탭: 시안에 사례 없음 → 탭별 사례 확인 필요 -->
+            <div class="case-grid">
+
+            </div>
+            <p class="case-empty" hidden>판촉물/선거홍보 사례: 확인 필요</p>
+            <!-- "사례 더 보기"가 이어질 페이지가 아직 없음 → 확인 필요 -->
+            <a class="btn case-more" href="#">사례 더 보기</a>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-rental" aria-labelledby="tab-rental" tabindex="0" hidden>
+            <!-- 임대제품 탭: 시안에 사례 없음 → 탭별 사례 확인 필요 -->
+            <div class="case-grid">
+
+            </div>
+            <p class="case-empty" hidden>임대제품 사례: 확인 필요</p>
+            <!-- "사례 더 보기"가 이어질 페이지가 아직 없음 → 확인 필요 -->
+            <a class="btn case-more" href="#">사례 더 보기</a>
+          </div>
+        </div>
+
+        <!-- 견적 상자 (시안: 간판 탭과 같은 내용을 모든 탭에 표시) -->
+        <aside class="quote-box" aria-labelledby="quote-box-title">
+          <h2 id="quote-box-title">견적은 이렇게 받아요</h2>
+          <ol class="qsteps">
+            <li><span class="qno">01</span><div><div class="qt">장소 사진</div><div class="qd">전체 모습 1장, 붙일 면 1장</div></div></li>
+            <li><span class="qno">02</span><div><div class="qt">가로 × 세로</div><div class="qd">대략적인 크기부터</div></div></li>
+            <li><span class="qno">03</span><div><div class="qt">필요한 날짜</div><div class="qd">개업일·행사일·설치 희망일</div></div></li>
+          </ol>
+          <p class="qnote">크기·재질·설치 여부에 따라 견적이 달라져요.</p>
+          <div class="qprice"><span>가격</span><strong>가격 문의</strong></div>
+          <a class="btn qcall" href="tel:033-254-5422">전화 상담 033-254-5422</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== 푸터 (공통) ===================== -->
+<footer class="footer">
+  <div class="footer-inner wrap">
+    <img class="footer-logo" src="images/logo.png" alt="예인디자인 Since 1995" width="126" height="40">
+    <address class="footer-info" style="font-style:normal">
+      <div><b>주소</b> 강원 춘천시 후석로462번길 34</div>
+      <div>
+        <span class="line"><b>전화</b> 033-254-5422</span><span class="sep"> · </span>
+        <span class="line"><b>팩스</b> 0505-115-5485</span><span class="sep"> · </span>
+        <span class="line"><b>이메일</b> signyein@hanmail.net</span>
+      </div>
+      <div>웹하드 정보는 전화로 안내합니다</div>
+    </address>
+  </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script src="js/tabs.js"></script>
+<script src="js/products.js"></script>
+</body>
+</html>

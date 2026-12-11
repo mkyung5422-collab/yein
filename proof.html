@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- 핀치줌을 막지 않도록 user-scalable, maximum-scale은 넣지 않음 -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시안확인 | 예인디자인</title>
+<meta name="claude:search" content="춘천 간판·인쇄 업체 예인디자인 리뉴얼 사이트의 시안확인 게시판 페이지 코딩본입니다. 손님 시안 12개가 사진 카드로 놓여 있고, 정렬과 검색, 쪽 번호가 있습니다.">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/sub.css">
+<link rel="stylesheet" href="css/board.css">
+</head>
+<body data-page="proof">
+
+<!-- ===================== 헤더 (공통) ===================== -->
+<header class="header" id="header">
+  <div class="header-inner wrap">
+    <a class="logo" href="index.html" aria-label="예인디자인 홈"><img src="images/logo.png" alt="예인디자인 Since 1995" width="151" height="48"></a>
+
+    <nav class="gnb" aria-label="상단 메뉴">
+      <ul class="gnb-list">
+        <li class="gnb-item">
+          <a class="gnb-top" href="about.html" data-page="about">회사소개</a>
+          <ul class="gnb-sub">
+            <li><a href="about.html#greeting">인사말</a></li>
+            <li><a href="about.html#business">주요업무</a></li>
+            <li><a href="about.html#equipment">보유장비</a></li>
+            <li><a href="about.html#certificate">증명서</a></li>
+            <li><a href="about.html#location">오시는길</a></li>
+          </ul>
+        </li>
+        <li class="gnb-item">
+          <a class="gnb-top" href="products.html" data-page="products">제품보기</a>
+          <ul class="gnb-sub">
+            <li><a href="products.html#sign">간판</a></li>
+            <li><a href="products.html#placard">현수막</a></li>
+            <li><a href="products.html#banner">배너</a></li>
+            <li><a href="products.html#picket">피켓</a></li>
+            <li><a href="products.html#board">현황판/게시판</a></li>
+            <li><a href="products.html#tinting">썬팅</a></li>
+            <li><a href="products.html#vehicle">차량광고</a></li>
+            <li><a href="products.html#print">인쇄물</a></li>
+            <li><a href="products.html#promotion">판촉물/선거홍보</a></li>
+            <li><a href="products.html#rental">임대제품</a></li>
+          </ul>
+        </li>
+        <li class="gnb-item">
+          <a class="gnb-top" href="proof.html" data-page="proof">시안확인</a>
+        </li>
+        <li class="gnb-item">
+          <a class="gnb-top" href="card-paper.html" data-page="card-paper">명함재질</a>
+          <ul class="gnb-sub">
+            <li><a href="card-paper.html#normal">일반 명함</a></li>
+            <li><a href="card-paper.html#import">수입지 명함</a></li>
+            <li><a href="card-paper.html#card">카드명함</a></li>
+          </ul>
+        </li>
+        <li class="gnb-item">
+          <a class="gnb-top" href="event.html" data-page="event">이벤트</a>
+        </li>
+        <li class="gnb-item">
+          <a class="gnb-top" href="community.html" data-page="community">커뮤니티</a>
+          <ul class="gnb-sub">
+            <li><a href="community.html#notice">공지사항</a></li>
+            <li><a href="community.html#archive">자료실</a></li>
+            <li><a href="community.html#online">온라인 접수</a></li>
+            <li><a href="community.html#qna">Q&amp;A</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+
+    <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="m-nav">
+      <svg class="icon-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B2F4E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B2F4E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <!-- PC 하위 메뉴 패널 바탕 -->
+  <div class="mega-bg" aria-hidden="true"></div>
+
+  <!-- 모바일 메뉴 -->
+  <nav class="m-nav" id="m-nav" aria-label="모바일 메뉴">
+    <ul>
+      <li><a href="about.html" data-page="about"><span class="label">회사소개</span><span class="arrow" aria-hidden="true">›</span></a></li>
+      <li><a href="products.html" data-page="products"><span class="label">제품보기</span><span class="arrow" aria-hidden="true">›</span></a></li>
+      <li><a href="proof.html" data-page="proof"><span class="label">시안확인</span><span class="arrow" aria-hidden="true">›</span></a></li>
+      <li><a href="card-paper.html" data-page="card-paper"><span class="label">명함재질</span><span class="arrow" aria-hidden="true">›</span></a></li>
+      <li><a href="event.html" data-page="event"><span class="label">이벤트</span><span class="arrow" aria-hidden="true">›</span></a></li>
+      <li><a href="community.html" data-page="community"><span class="label">커뮤니티</span><span class="arrow" aria-hidden="true">›</span></a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="proof">
+
+  <!-- ===================== 페이지 타이틀 ===================== -->
+  <section class="page-title">
+    <div class="page-title-inner wrap"><h1>시안확인</h1></div>
+  </section>
+
+  <!-- ===================== 게시판: 기존 사이트 첫 쪽 글 12개 그대로 ===================== -->
+  <section>
+    <div class="board-inner wrap" data-board>
+      <div class="board-top">
+        <div class="board-count">전체 <b>548</b></div>
+        <label class="board-sort">정렬
+          <select class="field"><option value="new">최신순</option><option value="views">조회순</option></select></label>
+      </div>
+      <ul class="gallery" data-items aria-label="시안 목록">
+        <li class="g-card" data-title="가리미김밥포스터" data-views="846"><div class="g-thumb"><img src="images/proof-garimi-gimbap.jpg" alt="가리미김밥포스터 시안" loading="lazy"></div><div class="g-body"><h3>가리미김밥포스터</h3><div class="g-meta">2016.04.20 · 조회 846</div></div></li>
+        <li class="g-card" data-title="더후르츠샵" data-views="603"><div class="g-thumb"><img src="images/proof-the-fruits-shop.jpg" alt="더후르츠샵 시안" loading="lazy"></div><div class="g-body"><h3>더후르츠샵</h3><div class="g-meta">2016.04.20 · 조회 603</div></div></li>
+        <li class="g-card" data-title="치매예방상담센터 나무" data-views="691"><div class="g-thumb"><img src="images/proof-namu-dementia-center.jpg" alt="치매예방상담센터 나무 시안" loading="lazy"></div><div class="g-body"><h3>치매예방상담센터 나무</h3><div class="g-meta">2016.04.20 · 조회 691</div></div></li>
+        <li class="g-card" data-title="한국교직원공제회" data-views="680"><div class="g-thumb"><img src="images/proof-teachers-mutual-aid.jpg" alt="한국교직원공제회 시안" loading="lazy"></div><div class="g-body"><h3>한국교직원공제회</h3><div class="g-meta">2016.04.20 · 조회 680</div></div></li>
+        <li class="g-card" data-title="동민의날 한마음축제" data-views="681"><div class="g-thumb"><img src="images/proof-dongmin-festival.jpg" alt="동민의날 한마음축제 시안" loading="lazy"></div><div class="g-body"><h3>동민의날 한마음축제</h3><div class="g-meta">2016.04.20 · 조회 681</div></div></li>
+        <li class="g-card" data-title="대명비발디파크" data-views="616"><div class="g-thumb"><img src="images/proof-vivaldi-park.jpg" alt="대명비발디파크 시안" loading="lazy"></div><div class="g-body"><h3>대명비발디파크</h3><div class="g-meta">2016.04.20 · 조회 616</div></div></li>
+        <li class="g-card" data-title="네네치킨" data-views="690"><div class="g-thumb"><img src="images/proof-nene-chicken.jpg" alt="네네치킨 시안" loading="lazy"></div><div class="g-body"><h3>네네치킨</h3><div class="g-meta">2016.04.20 · 조회 690</div></div></li>
+        <li class="g-card" data-title="새벽을 여는 번개시장" data-views="666"><div class="g-thumb"><img src="images/proof-bungae-market.jpg" alt="새벽을 여는 번개시장 시안" loading="lazy"></div><div class="g-body"><h3>새벽을 여는 번개시장</h3><div class="g-meta">2016.04.08 · 조회 666</div></div></li>
+        <li class="g-card" data-title="우리집" data-views="573"><div class="g-thumb"><img src="images/proof-uri-jip.jpg" alt="우리집 시안" loading="lazy"></div><div class="g-body"><h3>우리집</h3><div class="g-meta">2016.04.08 · 조회 573</div></div></li>
+        <li class="g-card" data-title="졸업을 축하합니다~~" data-views="668"><div class="g-thumb"><img src="images/proof-graduation.jpg" alt="졸업을 축하합니다~~ 시안" loading="lazy"></div><div class="g-body"><h3>졸업을 축하합니다~~</h3><div class="g-meta">2016.04.08 · 조회 668</div></div></li>
+        <li class="g-card" data-title="다사랑어린이집 원아모집" data-views="685"><div class="g-thumb"><img src="images/proof-dasarang-daycare.jpg" alt="다사랑어린이집 원아모집 시안" loading="lazy"></div><div class="g-body"><h3>다사랑어린이집 원아모집</h3><div class="g-meta">2016.04.08 · 조회 685</div></div></li>
+        <li class="g-card" data-title="아마빌레 음악학원 스티커시안" data-views="750"><div class="g-thumb"><img src="images/proof-amabile-music.jpg" alt="아마빌레 음악학원 스티커시안 시안" loading="lazy"></div><div class="g-body"><h3>아마빌레 음악학원 스티커시안</h3><div class="g-meta">2016.04.08 · 조회 750</div></div></li>
+      </ul>
+      <p class="board-empty" hidden>찾는 글이 없어요</p>
+      <!-- 2쪽부터의 글은 아직 옮기지 않음 → 쪽 번호는 이동하지 않음 (확인 필요) -->
+      <nav class="pager" aria-label="쪽 번호"><a href="#" aria-current="page">1</a><a href="#">2</a><a href="#">3</a><a href="#">4</a><a href="#">5</a><a href="#" class="pc-only">6</a><a href="#" class="pc-only">7</a><a href="#" class="pc-only">8</a><a href="#" class="pc-only">9</a><a href="#" class="pc-only">10</a><a href="#" aria-label="다음 쪽">»</a><a href="#" class="pc-only">마지막</a></nav>
+      <form class="board-search" role="search">
+        <div class="row">
+          <label class="sr-only" for="q-field">검색 범위</label>
+          <select class="field" id="q-field"><option value="all">전체</option><option value="title">제목</option><option value="author">작성자</option></select>
+          <label class="sr-only" for="q">검색어</label>
+          <input class="field" id="q" type="search" placeholder="검색어를 입력하세요">
+        </div>
+        <button class="btn" type="submit">검색</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== 푸터 (공통) ===================== -->
+<footer class="footer">
+  <div class="footer-inner wrap">
+    <img class="footer-logo" src="images/logo.png" alt="예인디자인 Since 1995" width="126" height="40">
+    <address class="footer-info" style="font-style:normal">
+      <div><b>주소</b> 강원 춘천시 후석로462번길 34</div>
+      <div>
+        <span class="line"><b>전화</b> 033-254-5422</span><span class="sep"> · </span>
+        <span class="line"><b>팩스</b> 0505-115-5485</span><span class="sep"> · </span>
+        <span class="line"><b>이메일</b> signyein@hanmail.net</span>
+      </div>
+      <div>웹하드 정보는 전화로 안내합니다</div>
+    </address>
+  </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script src="js/board.js"></script>
+</body>
+</html>

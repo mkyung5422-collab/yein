@@ -1,0 +1,71 @@
+/* =========================================================
+   게시판 공통 CSS — 시안확인 · 이벤트 · 커뮤니티
+   (윗줄 · 사진 카드 · 표 목록 · 쪽 번호 · 검색)
+   ========================================================= */
+.board-inner { padding: 48px 0 120px; display: flex; flex-direction: column; gap: 24px; }
+
+/* 윗줄: 전체 개수 + 정렬 */
+.board-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.board-count { color: var(--sub); }
+.board-count b { color: var(--blue); }
+.board-sort { display: flex; align-items: center; gap: 8px; font-size: 15px; color: var(--sub); }
+
+/* 입력 칸 공통 (정렬 · 검색) */
+.field {
+  height: 48px; padding: 0 14px; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--white); color: var(--blue); font-family: inherit; font-size: 16px;
+  transition: border-color var(--speed);
+}
+.field:hover, .field:focus { border-color: var(--blue); }
+.board-sort .field { height: 40px; padding: 0 10px; font-size: 15px; }
+
+/* 사진 카드 (시안확인 · 이벤트) */
+.gallery { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.g-card { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--white); display: flex; flex-direction: column; }
+.g-card[hidden] { display: none; }
+.g-card img, .g-card .ph { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.g-card .ph { font-size: 14px; }
+.g-body { padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 4px; }
+.g-body h3 { font-size: 17px; line-height: 1.4; }
+.g-meta { font-size: 14px; color: var(--sub); }
+.board-empty { margin: 0; padding: 48px 24px; border: 1px dashed var(--line); border-radius: var(--radius); background: var(--gray); color: var(--sub); text-align: center; font-weight: 700; }
+
+/* 쪽 번호 */
+.pager { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 24px; }
+.pager a {
+  min-width: 40px; height: 40px; padding: 0 10px; border: 1px solid var(--line); border-radius: var(--radius);
+  display: flex; align-items: center; justify-content: center; font-size: 15px;
+  transition: border-color var(--speed), background-color var(--speed);
+}
+.pager a:hover { border-color: var(--blue); }
+.pager a[aria-current="page"] { border-color: var(--blue); background: var(--blue); color: var(--white); font-weight: 700; }
+
+/* 검색 */
+.board-search { display: flex; justify-content: center; gap: 8px; }
+.board-search .row { display: flex; gap: 8px; }
+.board-search input { width: 320px; }
+.board-search .btn { height: 48px; padding: 0 28px; border: 0; font-size: 15px; }
+
+/* =========================================================
+   태블릿 · 모바일
+   ========================================================= */
+@media (max-width: 1023px) {
+  .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+}
+@media (max-width: 767px) {
+  .board-inner { width: 100%; padding: 24px 24px 64px; gap: 16px; }
+  .board-count { font-size: 15px; }
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .g-card .ph { font-size: 13px; }
+  .g-body { padding: 10px 12px 12px; gap: 2px; }
+  .g-body h3 { font-size: 15px; }
+  .g-meta { font-size: 13px; }
+  .pager { margin-top: 8px; }
+  .pager a { min-width: 44px; height: 44px; }
+  .pager .pc-only { display: none; }
+  .board-search { flex-direction: column; }
+  .board-search input { width: auto; flex: 1; min-width: 0; }
+}
+
+/* 시안확인: 현수막처럼 가로로 긴 시안도 잘리지 않게 사진 전체를 보여 줌 */
+.proof .g-card img { object-fit: contain; background: var(--gray); }

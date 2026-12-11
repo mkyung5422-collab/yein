@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- 핀치줌을 막지 않도록 user-scalable, maximum-scale은 넣지 않음 -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>예인디자인 | 춘천 간판·현수막·인쇄</title>
+<meta name="claude:search" content="춘천 간판·현수막·인쇄물 업체 예인디자인의 리뉴얼 웹사이트 메인 페이지 시안 코딩본입니다. 사례 배너 슬라이드, 제품 바로가기 10개, 최근 사례 카드, 견적 안내와 상담 준비표, 전화 상담 버튼이 있습니다. 딥블루와 흰색 중심의 반듯한 업체 홈페이지입니다.">
+<meta name="description" content="춘천 간판·현수막·실사출력·인쇄물 제작, 예인디자인. 제품 종류별 사례를 보고 전화로 상담하세요.">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body data-page="home">
+
+<!-- ===================== 헤더 (공통) ===================== -->
+<header class="header" id="header">
+  <div class="header-inner wrap">
+    <a class="logo" href="index.html" aria-label="예인디자인 홈"><img src="images/logo.png" alt="예인디자인 Since 1995" width="151" height="48"></a>
+
+    <nav class="gnb" aria-label="상단 메뉴">
+      <ul class="gnb-list">
+        <li class="gnb-item">
+          <a class="gnb-top" href="about.html" data-page="about">회사소개</a>
+          <ul class="gnb-sub">
+            <li><a href="about.html#greeting">인사말</a></li>
+            <li><a href="about.html#business">주요업무</a></li>
+            <li><a href="about.html#equipment">보유장비</a></li>
+            <li><a href="about.html#certificate">증명서</a></li>
+            <li><a href="about.html#location">오시는길</a></li>
+          </ul>
+        </li>
+        <li class="gnb-item">
+          <a class="gnb-top" href="products.html" data-page="products">제품보기</a>
+          <ul class="gnb-sub">
+            <li><a href="products.html#sign">간판</a></li>
+            <li><a href="products.html#placard">현수막</a></li>
+            <li><a href="products.html#banner">배너</a></li>
+            <li><a href="products.html#picket">피켓</a></li>
+            <li><a href="products.html#board">현황판/게시판</a></li>
+            <li><a href="products.html#tinting">썬팅</a></li>
+            <li><a href="products.html#vehicle">차량광고</a></li>
+            <li><a href="products.html#print">인쇄물</a></li>
+            <li><a href="products.html#promotion">판촉물/선거홍보</a></li>
+            <li><a href="products.html#rental">임대제품</a></li>
+          </ul>
+        </li>
+        <li class="gnb-item">
+          <a class="gnb-top" href="proof.html" data-page="proof">시안확인</a>
+        </li>
+        <li class="gnb-item">
+          <a class="gnb-top" href="card-paper.html" data-page="card-paper">명함재질</a>
+          <ul class="gnb-sub">
+            <li><a href="card-paper.html#normal">일반 명함</a></li>
+            <li><a href="card-paper.html#import">수입지 명함</a></li>
+            <li><a href="card-paper.html#card">카드명함</a></li>
+          </ul>
+        </li>
+        <li class="gnb-item">
+          <a class="gnb-top" href="event.html" data-page="event">이벤트</a>
+        </li>
+        <li class="gnb-item">
+          <a class="gnb-top" href="community.html" data-page="community">커뮤니티</a>
+          <ul class="gnb-sub">
+            <li><a href="community.html#notice">공지사항</a></li>
+            <li><a href="community.html#archive">자료실</a></li>
+            <li><a href="community.html#online">온라인 접수</a></li>
+            <li><a href="community.html#qna">Q&amp;A</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+
+    <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="m-nav">
+      <svg class="icon-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B2F4E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B2F4E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <!-- PC 하위 메뉴 패널 바탕 -->
+  <div class="mega-bg" aria-hidden="true"></div>
+
+  <!-- 모바일 메뉴 -->
+  <nav class="m-nav" id="m-nav" aria-label="모바일 메뉴">
+    <ul>
+      <li><a href="about.html" data-page="about"><span class="label">회사소개</span><span class="arrow" aria-hidden="true">›</span></a></li>
+      <li><a href="products.html" data-page="products"><span class="label">제품보기</span><span class="arrow" aria-hidden="true">›</span></a></li>
+      <li><a href="proof.html" data-page="proof"><span class="label">시안확인</span><span class="arrow" aria-hidden="true">›</span></a></li>
+      <li><a href="card-paper.html" data-page="card-paper"><span class="label">명함재질</span><span class="arrow" aria-hidden="true">›</span></a></li>
+      <li><a href="event.html" data-page="event"><span class="label">이벤트</span><span class="arrow" aria-hidden="true">›</span></a></li>
+      <li><a href="community.html" data-page="community"><span class="label">커뮤니티</span><span class="arrow" aria-hidden="true">›</span></a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ===================== 메인 배너 슬라이드 ===================== -->
+  <section class="banner" aria-roledescription="슬라이드" aria-label="메인 배너">
+    <div class="banner-slides">
+
+      <!-- 배너 1: 가게 간판 -->
+      <div class="slide is-active" role="group" aria-roledescription="슬라이드" aria-label="3장 중 1번">
+        <picture class="slide-img">
+          <source media="(max-width: 767px)" srcset="images/banner-01-cafe-mobile.jpg">
+          <img src="images/banner-01-cafe.jpg" alt="카페 외부 간판 사례" width="1920" height="560">
+        </picture>
+        <div class="slide-body wrap">
+          <div class="slide-card">
+            <!-- 예시 -->
+            <p class="slide-eyebrow" style="margin:0">가게 간판 사례</p>
+            <!-- 예시 -->
+            <h1 class="slide-title">개업 준비,<br>간판 사례부터<br class="m-br"> 보고 고르세요</h1>
+            <a class="btn slide-btn" href="products.html#sign">간판 사례 보기</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 배너 2: 행사 현수막 (사진·문구 없음 → 회색 자리 · 확인 필요) -->
+      <div class="slide" role="group" aria-roledescription="슬라이드" aria-label="3장 중 2번" inert>
+        <div class="ph">(이미지 자리: banner-02-event.jpg)</div>
+        <div class="slide-body wrap">
+          <div class="slide-card">
+            <p class="slide-eyebrow" style="margin:0">행사 현수막 사례</p>
+            <h2 class="slide-title">확인 필요</h2>
+            <a class="btn slide-btn" href="products.html#placard">확인 필요</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 배너 3: 기관 안내물 (사진·문구 없음 → 회색 자리 · 확인 필요) -->
+      <div class="slide" role="group" aria-roledescription="슬라이드" aria-label="3장 중 3번" inert>
+        <div class="ph">(이미지 자리: banner-03-office.jpg)</div>
+        <div class="slide-body wrap">
+          <div class="slide-card">
+            <p class="slide-eyebrow" style="margin:0">기관 안내물 사례</p>
+            <h2 class="slide-title">확인 필요</h2>
+            <a class="btn slide-btn" href="products.html">확인 필요</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="banner-ctrl">
+      <button class="arrow-btn" type="button" data-banner="prev" aria-label="이전 배너">‹</button>
+      <div class="dots">
+        <button class="dot" type="button" data-go="0" aria-label="1번 배너" aria-current="true"><span></span></button>
+        <button class="dot" type="button" data-go="1" aria-label="2번 배너"><span></span></button>
+        <button class="dot" type="button" data-go="2" aria-label="3번 배너"><span></span></button>
+      </div>
+      <button class="arrow-btn" type="button" data-banner="next" aria-label="다음 배너">›</button>
+    </div>
+  </section>
+
+  <!-- ===================== 제품 바로가기 ===================== -->
+  <section class="shortcut" aria-labelledby="shortcut-title">
+    <div class="shortcut-inner wrap">
+      <h2 id="shortcut-title">제품 바로가기</h2>
+      <div class="shortcut-grid">
+        <a href="products.html#sign">간판</a>
+        <a href="products.html#placard">현수막</a>
+        <a href="products.html#banner">배너</a>
+        <a href="products.html#picket">피켓</a>
+        <a class="two-line" href="products.html#board">현황판/<br>게시판</a>
+        <a href="products.html#tinting">썬팅</a>
+        <a href="products.html#vehicle">차량광고</a>
+        <a href="products.html#print">인쇄물</a>
+        <a class="two-line" href="products.html#promotion">판촉물/<br>선거홍보</a>
+        <a href="products.html#rental">임대제품</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 최근 사례 ===================== -->
+  <section class="cases" aria-labelledby="cases-title">
+    <div class="cases-inner wrap">
+      <div class="cases-head">
+        <h2 id="cases-title">최근 사례</h2>
+        <span class="cases-count" aria-live="polite"><span class="now">1</span> / 3</span>
+      </div>
+      <div class="cases-list" tabindex="-1">
+        <article class="case-card">
+          <img src="images/case-jeil-law.jpg" alt="제일법무사 사무소 간판 사례" width="800" height="600" loading="lazy">
+          <div class="case-body"><span class="tag">간판</span><h3>제일법무사 사무소</h3></div>
+        </article>
+        <article class="case-card">
+          <img src="images/case-soyang-skywalk.jpg" alt="소양강 스카이 워크 현수막 사례" width="800" height="600" loading="lazy">
+          <div class="case-body"><span class="tag">현수막</span><h3>소양강 스카이 워크</h3></div>
+        </article>
+        <article class="case-card">
+          <img src="images/case-neulpureun-daycare.jpg" alt="늘푸른 상리 어린이집 썬팅 사례" width="800" height="600" loading="lazy">
+          <div class="case-body"><span class="tag">썬팅</span><h3>늘푸른 상리 어린이집</h3></div>
+        </article>
+      </div>
+      <div class="cases-ctrl">
+        <button class="arrow-btn" type="button" data-case="prev" aria-label="이전 사례">‹</button>
+        <div class="dots">
+          <button class="dot" type="button" data-case-go="0" aria-label="1번 사례" aria-current="true"><span></span></button>
+          <button class="dot" type="button" data-case-go="1" aria-label="2번 사례"><span></span></button>
+          <button class="dot" type="button" data-case-go="2" aria-label="3번 사례"><span></span></button>
+        </div>
+        <button class="arrow-btn" type="button" data-case="next" aria-label="다음 사례">›</button>
+      </div>
+      <a class="btn cases-more" href="products.html">사례 더 보기</a>
+    </div>
+  </section>
+
+  <!-- ===================== 견적 안내 ===================== -->
+  <section class="quote" aria-labelledby="quote-title">
+    <div class="quote-inner wrap">
+      <h2 id="quote-title">견적은 이렇게 받아요</h2>
+      <div class="quote-grid">
+        <ol class="steps" style="list-style:none;margin:0;padding:0">
+          <li class="step"><span class="step-no">01</span><div><div class="step-title">장소 사진</div><div class="step-desc">전체 모습 1장, 붙일 면 1장</div></div></li>
+          <li class="step"><span class="step-no">02</span><div><div class="step-title">가로 × 세로</div><div class="step-desc">대략적인 크기부터</div></div></li>
+          <li class="step"><span class="step-no">03</span><div><div class="step-title">필요한 날짜</div><div class="step-desc">개업일·행사일·설치 희망일</div></div></li>
+        </ol>
+        <div class="checklist">
+          <h3>상담 준비표</h3>
+          <div class="check-grid">
+            <label class="check"><input type="checkbox"> 장소 사진</label>
+            <label class="check"><input type="checkbox"> 가로 × 세로</label>
+            <label class="check"><input type="checkbox"> 필요한 날짜</label>
+            <label class="check"><input type="checkbox"> 설치 요청 여부</label>
+          </div>
+          <a class="btn call-btn" href="tel:033-254-5422">전화 상담 033-254-5422</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 회사 한눈에 ===================== -->
+  <section class="about-band on-dark" aria-label="회사 한눈에">
+    <div class="about-band-inner wrap">
+      <p class="about-band-title" style="margin:0">아름다운 간판 제 1회 최우수상업체</p>
+      <div class="about-band-tags"><span>간판</span><span>현수막</span><span>실사출력</span></div>
+      <a class="about-band-link" href="about.html">회사소개 보기 →</a>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== 푸터 (공통) ===================== -->
+<footer class="footer">
+  <div class="footer-inner wrap">
+    <img class="footer-logo" src="images/logo.png" alt="예인디자인 Since 1995" width="126" height="40">
+    <address class="footer-info" style="font-style:normal">
+      <div><b>주소</b> 강원 춘천시 후석로462번길 34</div>
+      <div>
+        <span class="line"><b>전화</b> 033-254-5422</span><span class="sep"> · </span>
+        <span class="line"><b>팩스</b> 0505-115-5485</span><span class="sep"> · </span>
+        <span class="line"><b>이메일</b> signyein@hanmail.net</span>
+      </div>
+      <div>웹하드 정보는 전화로 안내합니다</div>
+    </address>
+  </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

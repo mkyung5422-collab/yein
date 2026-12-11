@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- 핀치줌을 막지 않도록 user-scalable, maximum-scale은 넣지 않음 -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>커뮤니티 | 예인디자인</title>
+<meta name="claude:search" content="춘천 간판·인쇄 업체 예인디자인 리뉴얼 사이트의 커뮤니티 페이지 코딩본입니다. 공지사항, 자료실, 온라인접수, Q&amp;A 탭의 게시판 목록과 온라인 접수 양식이 있습니다.">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/sub.css">
+<link rel="stylesheet" href="css/board.css">
+<link rel="stylesheet" href="css/community.css">
+</head>
+<body data-page="community">
+
+<!-- ===================== 헤더 (공통) ===================== -->
+<header class="header" id="header">
+  <div class="header-inner wrap">
+    <a class="logo" href="index.html" aria-label="예인디자인 홈"><img src="images/logo.png" alt="예인디자인 Since 1995" width="151" height="48"></a>
+
+    <nav class="gnb" aria-label="상단 메뉴">
+      <ul class="gnb-list">
+        <li class="gnb-item">
+          <a class="gnb-top" href="about.html" data-page="about">회사소개</a>
+          <ul class="gnb-sub">
+            <li><a href="about.html#greeting">인사말</a></li>
+            <li><a href="about.html#business">주요업무</a></li>
+            <li><a href="about.html#equipment">보유장비</a></li>
+            <li><a href="about.html#certificate">증명서</a></li>
+            <li><a href="about.html#location">오시는길</a></li>
+          </ul>
+        </li>
+        <li class="gnb-item">
+          <a class="gnb-top" href="products.html" data-page="products">제품보기</a>
+          <ul class="gnb-sub">
+            <li><a href="products.html#sign">간판</a></li>
+            <li><a href="products.html#placard">현수막</a></li>
+            <li><a href="products.html#banner">배너</a></li>
+            <li><a href="products.html#picket">피켓</a></li>
+            <li><a href="products.html#board">현황판/게시판</a></li>
+            <li><a href="products.html#tinting">썬팅</a></li>
+            <li><a href="products.html#vehicle">차량광고</a></li>
+            <li><a href="products.html#print">인쇄물</a></li>
+            <li><a href="products.html#promotion">판촉물/선거홍보</a></li>
+            <li><a href="products.html#rental">임대제품</a></li>
+          </ul>
+        </li>
+        <li class="gnb-item">
+          <a class="gnb-top" href="proof.html" data-page="proof">시안확인</a>
+        </li>
+        <li class="gnb-item">
+          <a class="gnb-top" href="card-paper.html" data-page="card-paper">명함재질</a>
+          <ul class="gnb-sub">
+            <li><a href="card-paper.html#normal">일반 명함</a></li>
+            <li><a href="card-paper.html#import">수입지 명함</a></li>
+            <li><a href="card-paper.html#card">카드명함</a></li>
+          </ul>
+        </li>
+        <li class="gnb-item">
+          <a class="gnb-top" href="event.html" data-page="event">이벤트</a>
+        </li>
+        <li class="gnb-item">
+          <a class="gnb-top" href="community.html" data-page="community">커뮤니티</a>
+          <ul class="gnb-sub">
+            <li><a href="community.html#notice">공지사항</a></li>
+            <li><a href="community.html#archive">자료실</a></li>
+            <li><a href="community.html#online">온라인 접수</a></li>
+            <li><a href="community.html#qna">Q&amp;A</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+
+    <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="m-nav">
+      <svg class="icon-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B2F4E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B2F4E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <!-- PC 하위 메뉴 패널 바탕 -->
+  <div class="mega-bg" aria-hidden="true"></div>
+
+  <!-- 모바일 메뉴 -->
+  <nav class="m-nav" id="m-nav" aria-label="모바일 메뉴">
+    <ul>
+      <li><a href="about.html" data-page="about"><span class="label">회사소개</span><span class="arrow" aria-hidden="true">›</span></a></li>
+      <li><a href="products.html" data-page="products"><span class="label">제품보기</span><span class="arrow" aria-hidden="true">›</span></a></li>
+      <li><a href="proof.html" data-page="proof"><span class="label">시안확인</span><span class="arrow" aria-hidden="true">›</span></a></li>
+      <li><a href="card-paper.html" data-page="card-paper"><span class="label">명함재질</span><span class="arrow" aria-hidden="true">›</span></a></li>
+      <li><a href="event.html" data-page="event"><span class="label">이벤트</span><span class="arrow" aria-hidden="true">›</span></a></li>
+      <li><a href="community.html" data-page="community"><span class="label">커뮤니티</span><span class="arrow" aria-hidden="true">›</span></a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="community">
+
+  <!-- ===================== 페이지 타이틀 ===================== -->
+  <section class="page-title">
+    <div class="page-title-inner wrap"><h1>커뮤니티</h1></div>
+  </section>
+
+  <!-- ===================== 탭 4개 + 게시판 (기존 사이트 첫 쪽 글, 작성자 이름은 가운데 글자를 가림) ===================== -->
+  <!-- 2쪽부터의 글은 아직 옮기지 않음 → 쪽 번호는 이동하지 않음 (확인 필요) -->
+  <section>
+    <div class="board-inner wrap">
+      <div class="tabs" role="tablist" aria-label="커뮤니티 하위 메뉴">
+        <button class="tab" role="tab" id="tab-notice" aria-controls="panel-notice" data-hash="notice" type="button"><span class="tab-text" data-text="공지사항"><span>공지사항</span></span></button>
+        <button class="tab" role="tab" id="tab-archive" aria-controls="panel-archive" data-hash="archive" type="button"><span class="tab-text" data-text="자료실"><span>자료실</span></span></button>
+        <button class="tab" role="tab" id="tab-online" aria-controls="panel-online" data-hash="online" type="button"><span class="tab-text" data-text="온라인접수"><span>온라인접수</span></span></button>
+        <button class="tab" role="tab" id="tab-qna" aria-controls="panel-qna" data-hash="qna" type="button"><span class="tab-text" data-text="Q&A"><span>Q&amp;A</span></span></button>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="panel-notice" aria-labelledby="tab-notice" tabindex="0">
+        <div data-board>
+          <div class="board-top">
+            <div class="board-count">전체 <b>3</b></div>
+            
+          </div>
+        <table class="board-table">
+          <caption class="sr-only">공지사항 글 목록</caption>
+          <thead><tr><th scope="col" class="c-no">번호</th><th scope="col" class="c-title">제목</th><th scope="col" class="c-author">작성자</th><th scope="col" class="c-date">작성일</th><th scope="col" class="c-like">추천</th><th scope="col" class="c-views">조회</th></tr></thead>
+          <tbody data-items>
+            <tr data-title="홈페이지" data-author="민*" data-views="871"><td class="c-no">3</td><td class="c-title"><a class="t-title" href="#">홈페이지<span class="t-reply">댓글 1</span></a></td><td class="c-author">민*</td><td class="c-date">2013.02.14</td><td class="c-like">0</td><td class="c-views"><span class="k">조회 </span>871</td></tr>
+            <tr data-title="홈페이지를 오픈하였습니다." data-author="관리자" data-views="862"><td class="c-no">2</td><td class="c-title"><a class="t-title" href="#">홈페이지를 오픈하였습니다.<span class="t-reply">댓글 1</span></a></td><td class="c-author">관리자</td><td class="c-date">2012.05.23</td><td class="c-like">0</td><td class="c-views"><span class="k">조회 </span>862</td></tr>
+            <tr data-title="홈페이지가 오픈되었습니다." data-author="관리자" data-views="719"><td class="c-no">1</td><td class="c-title"><a class="t-title" href="#">홈페이지가 오픈되었습니다.</a></td><td class="c-author">관리자</td><td class="c-date">2010.02.05</td><td class="c-like">0</td><td class="c-views"><span class="k">조회 </span>719</td></tr>
+          </tbody>
+        </table>
+          <p class="board-empty" hidden>찾는 글이 없어요</p>
+          <nav class="pager" aria-label="쪽 번호"><a href="#" aria-current="page">1</a></nav>
+        <form class="board-search" role="search">
+          <div class="row">
+            <label class="sr-only" for="notice-q-field">검색 범위</label>
+            <select class="field" id="notice-q-field"><option value="all">전체</option><option value="title">제목</option><option value="author">작성자</option></select>
+            <label class="sr-only" for="notice-q">검색어</label>
+            <input class="field" id="notice-q" type="search" placeholder="검색어를 입력하세요">
+          </div>
+          <button class="btn" type="submit">검색</button>
+        </form>
+        </div>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="panel-archive" aria-labelledby="tab-archive" tabindex="0" hidden>
+        <div data-board>
+          <div class="board-top">
+            <div class="board-count">전체 <b>89</b></div>
+            
+          </div>
+        <table class="board-table">
+          <caption class="sr-only">자료실 글 목록</caption>
+          <thead><tr><th scope="col" class="c-no">번호</th><th scope="col" class="c-title">제목</th><th scope="col" class="c-author">작성자</th><th scope="col" class="c-date">작성일</th><th scope="col" class="c-like">추천</th><th scope="col" class="c-views">조회</th></tr></thead>
+          <tbody data-items>
+            <tr data-title="인성병원 5월" data-author="" data-views="723"><td class="c-no">89</td><td class="c-title"><a class="t-title" href="#">인성병원 5월</a></td><td class="c-author"></td><td class="c-date">2017.04.26</td><td class="c-like">0</td><td class="c-views"><span class="k">조회 </span>723</td></tr>
+            <tr data-title="한국노총(5월)" data-author="" data-views="633"><td class="c-no">88</td><td class="c-title"><a class="t-title" href="#">한국노총(5월)</a></td><td class="c-author"></td><td class="c-date">2017.04.20</td><td class="c-like">0</td><td class="c-views"><span class="k">조회 </span>633</td></tr>
+            <tr data-title="강대창업지원단 현수막날짜" data-author="" data-views="632"><td class="c-no">87</td><td class="c-title"><a class="t-title" href="#">강대창업지원단 현수막날짜</a></td><td class="c-author"></td><td class="c-date">2017.04.20</td><td class="c-like">0</td><td class="c-views"><span class="k">조회 </span>632</td></tr>
+            <tr data-title="현수막게시날짜(춘천,원주)" data-author="" data-views="740"><td class="c-no">86</td><td class="c-title"><a class="t-title" href="#">현수막게시날짜(춘천,원주)</a></td><td class="c-author"></td><td class="c-date">2017.03.30</td><td class="c-like">0</td><td class="c-views"><span class="k">조회 </span>740</td></tr>
+            <tr data-title="한국노총(패션,반려동물 4월)" data-author="" data-views="656"><td class="c-no">85</td><td class="c-title"><a class="t-title" href="#">한국노총(패션,반려동물 4월)</a></td><td class="c-author"></td><td class="c-date">2017.03.21</td><td class="c-like">0</td><td class="c-views"><span class="k">조회 </span>656</td></tr>
+            <tr data-title="한국전력 전우회 현수막날짜" data-author="" data-views="690"><td class="c-no">84</td><td class="c-title"><a class="t-title" href="#">한국전력 전우회 현수막날짜</a></td><td class="c-author"></td><td class="c-date">2017.03.21</td><td class="c-like">0</td><td class="c-views"><span class="k">조회 </span>690</td></tr>
+            <tr data-title="시청 착한가격업소현수막" data-author="" data-views="749"><td class="c-no">83</td><td class="c-title"><a class="t-title" href="#">시청 착한가격업소현수막</a></td><td class="c-author"></td><td class="c-date">2017.03.07</td><td class="c-like">0</td><td class="c-views"><span class="k">조회 </span>749</td></tr>
+            <tr data-title="한국노총 현수막게시날짜" data-author="" data-views="700"><td class="c-no">82</td><td class="c-title"><a class="t-title" href="#">한국노총 현수막게시날짜</a></td><td class="c-author"></td><td class="c-date">2017.03.06</td><td class="c-like">0</td><td class="c-views"><span class="k">조회 </span>700</td></tr>
+            <tr data-title="인성병원 2월 현수막게시날짜" data-author="" data-views="772"><td class="c-no">81</td><td class="c-title"><a class="t-title" href="#">인성병원 2월 현수막게시날짜</a></td><td class="c-author"></td><td class="c-date">2017.01.23</td><td class="c-like">0</td><td class="c-views"><span class="k">조회 </span>772</td></tr>
+            <tr data-title="인성병원 현수막날짜20일 3월" data-author="" data-views="669"><td class="c-no">80</td><td class="c-title"><a class="t-title" href="#">인성병원 현수막날짜20일 3월</a></td><td class="c-author"></td><td class="c-date">2017.01.23</td><td class="c-like">0</td><td class="c-views"><span class="k">조회 </span>669</td></tr>
+          </tbody>
+        </table>
+          <p class="board-empty" hidden>찾는 글이 없어요</p>
+          <nav class="pager" aria-label="쪽 번호"><a href="#" aria-current="page">1</a><a href="#">2</a><a href="#">3</a><a href="#">4</a><a href="#">5</a><a href="#" class="pc-only">6</a><a href="#" class="pc-only">7</a><a href="#" class="pc-only">8</a><a href="#" class="pc-only">9</a><a href="#" aria-label="다음 쪽">»</a><a href="#" class="pc-only">마지막</a></nav>
+        <form class="board-search" role="search">
+          <div class="row">
+            <label class="sr-only" for="archive-q-field">검색 범위</label>
+            <select class="field" id="archive-q-field"><option value="all">전체</option><option value="title">제목</option><option value="author">작성자</option></select>
+            <label class="sr-only" for="archive-q">검색어</label>
+            <input class="field" id="archive-q" type="search" placeholder="검색어를 입력하세요">
+          </div>
+          <button class="btn" type="submit">검색</button>
+        </form>
+        </div>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="panel-online" aria-labelledby="tab-online" tabindex="0" hidden>
+        <div class="online-list board-inner-list" data-board>
+          <div class="board-top">
+            <div class="board-count">전체 <b>31</b></div>
+            <button class="btn write-btn" type="button">온라인 접수하기</button>
+          </div>
+        <table class="board-table">
+          <caption class="sr-only">온라인접수 글 목록</caption>
+          <thead><tr><th scope="col" class="c-no">번호</th><th scope="col" class="c-title">제목</th><th scope="col" class="c-author">작성자</th><th scope="col" class="c-date">작성일</th><th scope="col" class="c-like">추천</th><th scope="col" class="c-views">조회</th></tr></thead>
+          <tbody data-items>
+            <tr data-title="견적문의 드려요" data-author="최*득" data-views="75"><td class="c-no">31</td><td class="c-title"><a class="t-title" href="#">견적문의 드려요</a></td><td class="c-author">최*득</td><td class="c-date">2025.05.16</td><td class="c-like">0</td><td class="c-views"><span class="k">조회 </span>75</td></tr>
+            <tr data-title="간판, 외부유리 썬팅" data-author="조*원" data-views="0"><td class="c-no">30</td><td class="c-title"><a class="t-title" href="#">간판, 외부유리 썬팅<svg class="lock" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5A6B85" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="비밀글"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></a></td><td class="c-author">조*원</td><td class="c-date">2024.11.12</td><td class="c-like">0</td><td class="c-views"><span class="k">조회 </span>0</td></tr>
+            <tr data-title="리플렛 제작문의" data-author="김*정" data-views="0"><td class="c-no">29</td><td class="c-title"><a class="t-title" href="#">리플렛 제작문의<svg class="lock" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5A6B85" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="비밀글"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></a></td><td class="c-author">김*정</td><td class="c-date">2024.11.12</td><td class="c-like">0</td><td class="c-views"><span class="k">조회 </span>0</td></tr>
+            <tr data-title="리플렛 제작문의" data-author="김*정" data-views="0"><td class="c-no">28</td><td class="c-title"><a class="t-title" href="#">리플렛 제작문의<svg class="lock" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5A6B85" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="비밀글"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></a></td><td class="c-author">김*정</td><td class="c-date">2024.11.12</td><td class="c-like">0</td><td class="c-views"><span class="k">조회 </span>0</td></tr>
+            <tr data-title="회사 간판(상호변경) 변경 작업 검토 요청의 건" data-author="정*은" data-views="0"><td class="c-no">27</td><td class="c-title"><a class="t-title" href="#">회사 간판(상호변경) 변경 작업 검토 요청의 건<svg class="lock" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5A6B85" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="비밀글"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></a></td><td class="c-author">정*은</td><td class="c-date">2024.09.24</td><td class="c-like">0</td><td class="c-views"><span class="k">조회 </span>0</td></tr>
+            <tr data-title="현수막 견적 문의드립니다" data-author="석*훈" data-views="0"><td class="c-no">26</td><td class="c-title"><a class="t-title" href="#">현수막 견적 문의드립니다<svg class="lock" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5A6B85" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="비밀글"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></a></td><td class="c-author">석*훈</td><td class="c-date">2024.08.02</td><td class="c-like">0</td><td class="c-views"><span class="k">조회 </span>0</td></tr>
+            <tr data-title="아크릴 상자 주문 제작 문의" data-author="박*민" data-views="0"><td class="c-no">25</td><td class="c-title"><a class="t-title" href="#">아크릴 상자 주문 제작 문의<svg class="lock" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5A6B85" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="비밀글"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></a></td><td class="c-author">박*민</td><td class="c-date">2024.05.31</td><td class="c-like">0</td><td class="c-views"><span class="k">조회 </span>0</td></tr>
+            <tr data-title="현수막제작 의뢰" data-author="이*안" data-views="0"><td class="c-no">24</td><td class="c-title"><a class="t-title" href="#">현수막제작 의뢰<svg class="lock" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5A6B85" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="비밀글"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></a></td><td class="c-author">이*안</td><td class="c-date">2024.03.15</td><td class="c-like">0</td><td class="c-views"><span class="k">조회 </span>0</td></tr>
+            <tr data-title="현수막 제작 문의" data-author="이*안" data-views="69"><td class="c-no">23</td><td class="c-title"><a class="t-title" href="#">현수막 제작 문의</a></td><td class="c-author">이*안</td><td class="c-date">2024.01.10</td><td class="c-like">0</td><td class="c-views"><span class="k">조회 </span>69</td></tr>
+            <tr data-title="현수막 제작이요" data-author="고*은" data-views="0"><td class="c-no">22</td><td class="c-title"><a class="t-title" href="#">현수막 제작이요<svg class="lock" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5A6B85" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="비밀글"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></a></td><td class="c-author">고*은</td><td class="c-date">2023.12.23</td><td class="c-like">0</td><td class="c-views"><span class="k">조회 </span>0</td></tr>
+          </tbody>
+        </table>
+          <p class="board-empty" hidden>찾는 글이 없어요</p>
+          <nav class="pager" aria-label="쪽 번호"><a href="#" aria-current="page">1</a><a href="#">2</a><a href="#">3</a><a href="#">4</a><a href="#" aria-label="다음 쪽">»</a><a href="#" class="pc-only">마지막</a></nav>
+        <form class="board-search" role="search">
+          <div class="row">
+            <label class="sr-only" for="online-q-field">검색 범위</label>
+            <select class="field" id="online-q-field"><option value="all">전체</option><option value="title">제목</option><option value="author">작성자</option></select>
+            <label class="sr-only" for="online-q">검색어</label>
+            <input class="field" id="online-q" type="search" placeholder="검색어를 입력하세요">
+          </div>
+          <button class="btn" type="submit">검색</button>
+        </form>
+        </div>
+        <!-- 온라인 접수 양식 ("온라인 접수하기"를 누르면 보임). 메일 연결은 js/community.js의 FORM_ENDPOINT (확인 필요) -->
+        <form class="online-form" novalidate hidden>
+          <div class="form-head">
+            <h2 tabindex="-1">온라인 접수</h2>
+            <p><span class="req" aria-hidden="true">*</span> 표시는 꼭 적어 주세요</p>
+          </div>
+          <div class="form-grid">
+            <div class="f-item"><label for="f-name">이름 <span class="req" aria-hidden="true">*</span></label><input class="field" id="f-name" name="이름" type="text" autocomplete="name" required data-check aria-describedby="f-name-err"><div class="f-error" id="f-name-err" aria-live="polite"></div></div>
+            <div class="f-item"><label for="f-tel">연락처 <span class="req" aria-hidden="true">*</span></label><input class="field" id="f-tel" name="연락처" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required data-check aria-describedby="f-tel-err"><div class="f-error" id="f-tel-err" aria-live="polite"></div></div>
+            <div class="f-item"><label for="f-mail">이메일</label><input class="field" id="f-mail" name="이메일" type="email" autocomplete="email" placeholder="답변 받을 메일 (선택)" data-check aria-describedby="f-mail-err"><div class="f-error" id="f-mail-err" aria-live="polite"></div></div>
+            <div class="f-item"><label for="f-product">제품 종류 <span class="req" aria-hidden="true">*</span></label><select class="field" id="f-product" name="제품 종류" required data-check aria-describedby="f-product-err"><option value="">선택하세요</option><option>간판</option><option>현수막</option><option>배너</option><option>피켓</option><option>현황판/게시판</option><option>썬팅</option><option>차량광고</option><option>인쇄물</option><option>판촉물/선거홍보</option><option>임대제품</option></select><div class="f-error" id="f-product-err" aria-live="polite"></div></div>
+            <div class="f-item"><label for="f-size">크기 (가로 × 세로)</label><input class="field" id="f-size" name="크기" type="text" placeholder="예: 300cm × 60cm" aria-describedby="f-size-hint"><div class="f-hint" id="f-size-hint">대략적인 크기부터 적어 주세요</div></div>
+            <div class="f-item"><label for="f-date">필요한 날짜</label><input class="field" id="f-date" name="필요한 날짜" type="date" aria-describedby="f-date-hint"><div class="f-hint" id="f-date-hint">개업일·행사일·설치 희망일</div></div>
+          </div>
+          <div class="f-item"><fieldset><legend>설치 여부</legend>
+            <div class="radios">
+              <label class="radio"><input type="radio" name="설치 여부" value="설치 필요"> 설치 필요</label>
+              <label class="radio"><input type="radio" name="설치 여부" value="제작만"> 제작만</label>
+              <label class="radio"><input type="radio" name="설치 여부" value="잘 모르겠어요"> 잘 모르겠어요</label>
+            </div></fieldset></div>
+          <div class="f-item"><label for="f-file">장소 사진</label><input class="field" id="f-file" name="장소 사진" type="file" accept="image/*" multiple aria-describedby="f-file-hint"><div class="f-hint" id="f-file-hint">전체 모습 1장, 붙일 면 1장 (사진 첨부는 메일 연결 서비스에 따라 안 될 수 있어요: 확인 필요)</div></div>
+          <div class="f-item"><label for="f-body">문의 내용 <span class="req" aria-hidden="true">*</span></label><textarea class="field" id="f-body" name="문의 내용" rows="6" placeholder="만들고 싶은 것을 자유롭게 적어 주세요" required data-check aria-describedby="f-body-err"></textarea><div class="f-error" id="f-body-err" aria-live="polite"></div></div>
+          <label class="check-line"><input type="checkbox" name="비밀글" value="예"> 비밀글로 접수 (업체만 볼 수 있어요)</label>
+          <div class="f-item">
+            <label class="check-line agree"><input type="checkbox" id="f-agree" name="개인정보 동의" value="동의" required data-check aria-describedby="f-agree-err"> <span>개인정보 수집·이용에 동의합니다 <span class="req" aria-hidden="true">*</span><small>수집 항목·보관 기간: 확인 필요</small></span></label>
+            <div class="f-error" id="f-agree-err" aria-live="polite"></div>
+          </div>
+          <div class="form-actions">
+            <button class="btn" type="submit">접수하기</button>
+            <button class="line-btn back-btn" type="button">목록으로</button>
+          </div>
+          <p class="form-result" tabindex="-1" aria-live="polite"></p>
+          <p class="form-note">접수 내용은 예인디자인 메일로 바로 전달돼요. 급하시면 전화 033-254-5422로 연락 주세요.</p>
+        </form>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="panel-qna" aria-labelledby="tab-qna" tabindex="0" hidden>
+        <div data-board>
+          <div class="board-top">
+            <div class="board-count">전체 <b>23</b></div>
+            
+          </div>
+        <table class="board-table">
+          <caption class="sr-only">Q&amp;A 글 목록</caption>
+          <thead><tr><th scope="col" class="c-no">번호</th><th scope="col" class="c-title">제목</th><th scope="col" class="c-author">작성자</th><th scope="col" class="c-date">작성일</th><th scope="col" class="c-like">추천</th><th scope="col" class="c-views">조회</th></tr></thead>
+          <tbody data-items>
+            <tr data-title="[현수막 문의]" data-author="백*화" data-views="1"><td class="c-no">23</td><td class="c-title"><a class="t-title" href="#">[현수막 문의]<svg class="lock" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5A6B85" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="비밀글"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></a></td><td class="c-author">백*화</td><td class="c-date">2025.06.12</td><td class="c-like">0</td><td class="c-views"><span class="k">조회 </span>1</td></tr>
+            <tr data-title="샷시교체무료견적 알아보기" data-author="김*진" data-views="189"><td class="c-no">22</td><td class="c-title"><a class="t-title" href="#">샷시교체무료견적 알아보기</a></td><td class="c-author">김*진</td><td class="c-date">2024.10.10</td><td class="c-like">0</td><td class="c-views"><span class="k">조회 </span>189</td></tr>
+            <tr data-title="당신은 기분 좋은 사람" data-author="김*진" data-views="326"><td class="c-no">21</td><td class="c-title"><a class="t-title" href="#">당신은 기분 좋은 사람</a></td><td class="c-author">김*진</td><td class="c-date">2023.03.16</td><td class="c-like">0</td><td class="c-views"><span class="k">조회 </span>326</td></tr>
+            <tr data-title="사진과 같은 간판사이즈 제작의뢰" data-author="황*현" data-views="1"><td class="c-no">20</td><td class="c-title"><a class="t-title" href="#">사진과 같은 간판사이즈 제작의뢰<svg class="lock" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5A6B85" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="비밀글"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></a></td><td class="c-author">황*현</td><td class="c-date">2023.02.15</td><td class="c-like">0</td><td class="c-views"><span class="k">조회 </span>1</td></tr>
+            <tr data-title="지금 시작하세요. 시작이 반입니다!" data-author="장학교육원" data-views="537"><td class="c-no">19</td><td class="c-title"><a class="t-title" href="#">지금 시작하세요. 시작이 반입니다!</a></td><td class="c-author">장학교육원</td><td class="c-date">2019.02.18</td><td class="c-like">0</td><td class="c-views"><span class="k">조회 </span>537</td></tr>
+            <tr data-title="법정스님의 좋은글 모음" data-author="미*" data-views="712"><td class="c-no">18</td><td class="c-title"><a class="t-title" href="#">법정스님의 좋은글 모음</a></td><td class="c-author">미*</td><td class="c-date">2019.01.26</td><td class="c-like">0</td><td class="c-views"><span class="k">조회 </span>712</td></tr>
+            <tr data-title="3D투시도 , 2D인테리어캐드도면" data-author="한승투시도" data-views="704"><td class="c-no">17</td><td class="c-title"><a class="t-title" href="#">3D투시도 , 2D인테리어캐드도면</a></td><td class="c-author">한승투시도</td><td class="c-date">2018.10.17</td><td class="c-like">0</td><td class="c-views"><span class="k">조회 </span>704</td></tr>
+            <tr data-title="명함 비용과 기간좀알고싶습니다" data-author="전*재" data-views="798"><td class="c-no">16</td><td class="c-title"><a class="t-title" href="#">명함 비용과 기간좀알고싶습니다</a></td><td class="c-author">전*재</td><td class="c-date">2017.05.06</td><td class="c-like">0</td><td class="c-views"><span class="k">조회 </span>798</td></tr>
+            <tr data-title="단어카드" data-author="이*제" data-views="698"><td class="c-no">15</td><td class="c-title"><a class="t-title" href="#">단어카드</a></td><td class="c-author">이*제</td><td class="c-date">2016.02.16</td><td class="c-like">0</td><td class="c-views"><span class="k">조회 </span>698</td></tr>
+            <tr data-title="단어카드도 가능할까요?" data-author="이*제" data-views="792"><td class="c-no">14</td><td class="c-title"><a class="t-title" href="#">단어카드도 가능할까요?</a></td><td class="c-author">이*제</td><td class="c-date">2015.12.21</td><td class="c-like">0</td><td class="c-views"><span class="k">조회 </span>792</td></tr>
+          </tbody>
+        </table>
+          <p class="board-empty" hidden>찾는 글이 없어요</p>
+          <nav class="pager" aria-label="쪽 번호"><a href="#" aria-current="page">1</a><a href="#">2</a><a href="#">3</a><a href="#" aria-label="다음 쪽">»</a><a href="#" class="pc-only">마지막</a></nav>
+        <form class="board-search" role="search">
+          <div class="row">
+            <label class="sr-only" for="qna-q-field">검색 범위</label>
+            <select class="field" id="qna-q-field"><option value="all">전체</option><option value="title">제목</option><option value="author">작성자</option></select>
+            <label class="sr-only" for="qna-q">검색어</label>
+            <input class="field" id="qna-q" type="search" placeholder="검색어를 입력하세요">
+          </div>
+          <button class="btn" type="submit">검색</button>
+        </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== 푸터 (공통) ===================== -->
+<footer class="footer">
+  <div class="footer-inner wrap">
+    <img class="footer-logo" src="images/logo.png" alt="예인디자인 Since 1995" width="126" height="40">
+    <address class="footer-info" style="font-style:normal">
+      <div><b>주소</b> 강원 춘천시 후석로462번길 34</div>
+      <div>
+        <span class="line"><b>전화</b> 033-254-5422</span><span class="sep"> · </span>
+        <span class="line"><b>팩스</b> 0505-115-5485</span><span class="sep"> · </span>
+        <span class="line"><b>이메일</b> signyein@hanmail.net</span>
+      </div>
+      <div>웹하드 정보는 전화로 안내합니다</div>
+    </address>
+  </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script src="js/tabs.js"></script>
+<script src="js/board.js"></script>
+<script src="js/community.js"></script>
+</body>
+</html>

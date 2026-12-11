@@ -1,0 +1,91 @@
+/* =========================================================
+   커뮤니티(community.html) 전용 CSS
+   PC: 13-sub6-pc-design · 13-sub6-pc-form / 모바일: 14-sub6-mobile-design · 14-sub6-mobile-form
+   ========================================================= */
+.community .tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.community .board-inner { gap: 24px; }
+.community .board-top { margin-top: 16px; }
+.write-btn { min-height: 48px; padding: 8px 28px; font-size: 16px; }
+
+/* 표 목록 */
+.board-table { width: 100%; border-collapse: collapse; border-top: 2px solid var(--blue); }
+.board-table th { padding: 14px 12px; font-size: 15px; color: var(--sub); border-bottom: 1px solid var(--line); white-space: nowrap; }
+.board-table td { padding: 16px 12px; font-size: 15px; color: var(--sub); text-align: center; border-bottom: 1px solid var(--gray); white-space: nowrap; }
+.board-table tr[hidden] { display: none; }
+.board-table .c-no { width: 80px; }
+.board-table .c-author { width: 120px; }
+.board-table .c-date { width: 130px; }
+.board-table .c-like, .board-table .c-views { width: 70px; }
+.board-table td.c-title { text-align: left; color: var(--blue); white-space: normal; }
+.board-table th.c-title { text-align: left; }
+.t-title { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.t-reply { font-size: 13px; color: var(--sub); }
+.lock { flex: none; }
+.board-table .k { display: none; }
+
+/* 온라인 접수 양식 */
+.online-form { width: min(800px, 100%); margin: 16px auto 0; display: flex; flex-direction: column; gap: 28px; }
+.online-form[hidden] { display: none; }
+.form-head { display: flex; flex-direction: column; gap: 8px; }
+.form-head h2 { font-size: 28px; }
+.form-head p { margin: 0; color: var(--sub); }
+.req { color: var(--burgundy); }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.f-item { display: flex; flex-direction: column; gap: 8px; }
+.f-item > label, .f-item legend { font-size: 16px; font-weight: 700; padding: 0; }
+.f-item fieldset { margin: 0; padding: 0; border: 0; }
+.f-item .field { width: 100%; height: 52px; }
+.f-item textarea.field { height: 160px; padding: 14px; resize: vertical; line-height: 1.5; }
+.f-item input[type="file"].field { height: auto; padding: 12px 14px; }
+.f-hint { font-size: 14px; color: var(--sub); }
+.f-error { font-size: 14px; color: var(--burgundy); font-weight: 700; }
+.f-error:empty { display: none; }
+.field[aria-invalid="true"] { border-color: var(--burgundy); }
+.radios { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+.radio, .check-line {
+  min-height: 48px; padding: 0 18px; border: 1px solid var(--line); border-radius: var(--radius);
+  display: flex; align-items: center; gap: 8px; cursor: pointer; transition: border-color var(--speed);
+}
+.radio:hover, .check-line:hover { border-color: var(--blue); }
+.radio input, .check-line input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--blue); }
+.check-line { border: 0; padding: 0; }
+.agree { align-items: flex-start; padding: 16px; background: var(--gray); border: 1px solid var(--gray); border-radius: var(--radius); }
+.agree input { margin-top: 2px; }
+.agree small { display: block; font-size: 14px; color: var(--sub); }
+.form-actions { display: flex; justify-content: center; gap: 12px; }
+.form-actions .btn { min-height: 56px; padding: 8px 48px; border: 0; font-size: 17px; }
+.line-btn {
+  min-height: 56px; padding: 8px 32px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white);
+  font-size: 17px; color: var(--blue); transition: border-color var(--speed);
+}
+.line-btn:hover { border-color: var(--blue); }
+.form-note { margin: 0; font-size: 15px; color: var(--sub); text-align: center; }
+.form-result { margin: 0; padding: 20px; border-radius: var(--radius); background: var(--gray); font-weight: 700; text-align: center; }
+.form-result:empty { display: none; }
+
+@media (max-width: 767px) {
+  .community .tab { font-size: 15px; }
+  .community .board-top { margin-top: 8px; }
+  .write-btn { min-height: 44px; padding: 8px 18px; font-size: 15px; }
+
+  /* 표 → 두 줄 목록 (제목 / 작성자 · 날짜 · 조회) */
+  .board-table thead, .board-table .c-no, .board-table .c-like { display: none; }
+  .board-table, .board-table tbody { display: block; }
+  .board-table tr { display: flex; flex-wrap: wrap; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--gray); }
+  .board-table td { padding: 0; border: 0; font-size: 13px; width: auto !important; }
+  .board-table td.c-title { flex-basis: 100%; margin-bottom: 4px; font-size: 16px; font-weight: 700; line-height: 1.4; }
+  .board-table td.c-author:not(:empty)::after, .board-table td.c-date::after { content: " · "; white-space: pre; }
+  .board-table .k { display: inline; }
+
+  .online-form { gap: 20px; margin-top: 8px; }
+  .form-head h2 { font-size: 22px; }
+  .form-head p { font-size: 15px; }
+  .form-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .form-actions { flex-direction: column; }
+  .form-actions .btn, .line-btn { width: 100%; }
+}
+
+/* 탭 내용 안의 게시판 묶음 */
+.community [data-board] { display: flex; flex-direction: column; gap: 24px; }
+.community [data-board][hidden] { display: none; }
+@media (max-width: 767px) { .community [data-board] { gap: 16px; } }

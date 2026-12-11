@@ -1,0 +1,33 @@
+/* =========================================================
+   명함재질(card-paper.html) 전용 CSS
+   PC: 09-sub4-pc-design / 모바일: 10-sub4-mobile-design
+   ========================================================= */
+.paper-inner { padding: 48px 0 120px; display: flex; flex-direction: column; gap: 40px; }
+.card-paper .tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* 재질 카드: 왼쪽 사진, 오른쪽 이름·설명 (같은 줄 카드는 높이를 맞춤) */
+.paper-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.paper-card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); padding: 20px; display: flex; gap: 20px; align-items: flex-start; }
+.paper-thumb { flex: none; width: 120px; border-radius: var(--radius); overflow: hidden; }
+.paper-thumb img, .paper-thumb .ph { width: 100%; aspect-ratio: 241 / 398; object-fit: cover; font-size: 12px; padding: 6px; }
+.paper-thumb img { padding: 0; }
+/* 카드명함 사진은 가로로 긴 모양 */
+.is-wide .paper-thumb { width: 140px; }
+.is-wide .paper-thumb img, .is-wide .paper-thumb .ph { aspect-ratio: 241 / 190; }
+.paper-text { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.paper-text h3 { font-size: 19px; }
+.paper-text p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--sub); }
+
+@media (max-width: 1199px) {
+  .paper-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  .paper-inner { width: 100%; padding: 24px 24px 64px; gap: 24px; }
+  .card-paper .tab { font-size: 16px; }
+  .paper-list { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .paper-card { padding: 16px; gap: 14px; }
+  .paper-thumb { width: 96px; }
+  .is-wide .paper-thumb { width: 112px; }
+  .paper-text h3 { font-size: 17px; }
+  .paper-text p { font-size: 14px; }
+}

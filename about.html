@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- 핀치줌을 막지 않도록 user-scalable, maximum-scale은 넣지 않음 -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>회사소개 | 예인디자인</title>
+<meta name="claude:search" content="춘천 간판·인쇄 업체 예인디자인 리뉴얼 사이트의 회사소개 페이지 코딩본입니다. 인사말, 주요업무, 보유장비, 오시는길 4개 탭으로 나뉘고, 오시는길에는 도로명 주소와 전화번호가 있습니다.">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/sub.css">
+<link rel="stylesheet" href="css/about.css">
+</head>
+<body data-page="about">
+
+<!-- ===================== 헤더 (공통) ===================== -->
+<header class="header" id="header">
+  <div class="header-inner wrap">
+    <a class="logo" href="index.html" aria-label="예인디자인 홈"><img src="images/logo.png" alt="예인디자인 Since 1995" width="151" height="48"></a>
+
+    <nav class="gnb" aria-label="상단 메뉴">
+      <ul class="gnb-list">
+        <li class="gnb-item">
+          <a class="gnb-top" href="about.html" data-page="about">회사소개</a>
+          <ul class="gnb-sub">
+            <li><a href="about.html#greeting">인사말</a></li>
+            <li><a href="about.html#business">주요업무</a></li>
+            <li><a href="about.html#equipment">보유장비</a></li>
+            <li><a href="about.html#certificate">증명서</a></li>
+            <li><a href="about.html#location">오시는길</a></li>
+          </ul>
+        </li>
+        <li class="gnb-item">
+          <a class="gnb-top" href="products.html" data-page="products">제품보기</a>
+          <ul class="gnb-sub">
+            <li><a href="products.html#sign">간판</a></li>
+            <li><a href="products.html#placard">현수막</a></li>
+            <li><a href="products.html#banner">배너</a></li>
+            <li><a href="products.html#picket">피켓</a></li>
+            <li><a href="products.html#board">현황판/게시판</a></li>
+            <li><a href="products.html#tinting">썬팅</a></li>
+            <li><a href="products.html#vehicle">차량광고</a></li>
+            <li><a href="products.html#print">인쇄물</a></li>
+            <li><a href="products.html#promotion">판촉물/선거홍보</a></li>
+            <li><a href="products.html#rental">임대제품</a></li>
+          </ul>
+        </li>
+        <li class="gnb-item">
+          <a class="gnb-top" href="proof.html" data-page="proof">시안확인</a>
+        </li>
+        <li class="gnb-item">
+          <a class="gnb-top" href="card-paper.html" data-page="card-paper">명함재질</a>
+          <ul class="gnb-sub">
+            <li><a href="card-paper.html#normal">일반 명함</a></li>
+            <li><a href="card-paper.html#import">수입지 명함</a></li>
+            <li><a href="card-paper.html#card">카드명함</a></li>
+          </ul>
+        </li>
+        <li class="gnb-item">
+          <a class="gnb-top" href="event.html" data-page="event">이벤트</a>
+        </li>
+        <li class="gnb-item">
+          <a class="gnb-top" href="community.html" data-page="community">커뮤니티</a>
+          <ul class="gnb-sub">
+            <li><a href="community.html#notice">공지사항</a></li>
+            <li><a href="community.html#archive">자료실</a></li>
+            <li><a href="community.html#online">온라인 접수</a></li>
+            <li><a href="community.html#qna">Q&amp;A</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+
+    <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="m-nav">
+      <svg class="icon-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B2F4E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B2F4E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <!-- PC 하위 메뉴 패널 바탕 -->
+  <div class="mega-bg" aria-hidden="true"></div>
+
+  <!-- 모바일 메뉴 -->
+  <nav class="m-nav" id="m-nav" aria-label="모바일 메뉴">
+    <ul>
+      <li><a href="about.html" data-page="about"><span class="label">회사소개</span><span class="arrow" aria-hidden="true">›</span></a></li>
+      <li><a href="products.html" data-page="products"><span class="label">제품보기</span><span class="arrow" aria-hidden="true">›</span></a></li>
+      <li><a href="proof.html" data-page="proof"><span class="label">시안확인</span><span class="arrow" aria-hidden="true">›</span></a></li>
+      <li><a href="card-paper.html" data-page="card-paper"><span class="label">명함재질</span><span class="arrow" aria-hidden="true">›</span></a></li>
+      <li><a href="event.html" data-page="event"><span class="label">이벤트</span><span class="arrow" aria-hidden="true">›</span></a></li>
+      <li><a href="community.html" data-page="community"><span class="label">커뮤니티</span><span class="arrow" aria-hidden="true">›</span></a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="about">
+
+  <!-- ===================== 페이지 타이틀 ===================== -->
+  <section class="page-title">
+    <div class="page-title-inner wrap"><h1>회사소개</h1></div>
+  </section>
+
+  <!-- ===================== 탭 4개 + 선택한 탭 내용 ===================== -->
+  <section>
+    <div class="about-inner wrap">
+      <div class="tabs" role="tablist" aria-label="회사소개 하위 메뉴">
+        <button class="tab" role="tab" id="tab-greeting" aria-controls="panel-greeting" data-hash="greeting" type="button"><span class="tab-text" data-text="인사말"><span>인사말</span></span></button>
+        <button class="tab" role="tab" id="tab-business" aria-controls="panel-business" data-hash="business" type="button"><span class="tab-text" data-text="주요업무"><span>주요업무</span></span></button>
+        <button class="tab" role="tab" id="tab-equipment" aria-controls="panel-equipment" data-hash="equipment" type="button"><span class="tab-text" data-text="보유장비"><span>보유장비</span></span></button>
+        <button class="tab" role="tab" id="tab-certificate" aria-controls="panel-certificate" data-hash="certificate" type="button"><span class="tab-text" data-text="증명서"><span>증명서</span></span></button>
+        <button class="tab" role="tab" id="tab-location" aria-controls="panel-location" data-hash="location" type="button"><span class="tab-text" data-text="오시는길"><span>오시는길</span></span></button>
+      </div>
+
+      <!-- 인사말: 기존 사이트(signyein.com) 인사말 글. "20년 실무경험"은 넘겨주기 요약대로 "30년 이상 실무경험"으로 고침 -->
+      <div class="tab-panel panel" role="tabpanel" id="panel-greeting" aria-labelledby="tab-greeting" tabindex="0">
+        <div class="panel-grid">
+          <div class="text-box panel-wide">
+            <h2>인사말</h2>
+            <p class="lead">간판·안내판·조형물·일반인쇄·출판업</p>
+            <p>강원도 아름다운 간판 제 1회 최우수수상업체입니다.<br>
+            저희 예인디자인은 기업홍보의 핵심 전략인 옥외광고, 일반인쇄, 판촉물, 차량광고(랩핑), 선거 홍보 디자인 전문업체입니다.</p>
+            <p>예인디자인은 앞서가는 기술력과 경쟁력을 확보하고 있으며, 고객 여러분의 홍보전략에 좀 더 많은 편의를 드리고자 최고의 기술과 장비를 구비하고 있으며 언제나 노력해 가고 있습니다.</p>
+            <p>기존 마케팅의 한계를 극복하고 기업의 장점을 극대화하여 시선을 제압하는 광고를 만들기 위해 노력할 것입니다.<br>
+            30년 이상 실무경험을 토대로 수준 높은 기술력과 참신한 아이디어로 기획에서 시공(납품)까지 고객을 위해 한발 앞선 기업이 되겠습니다. 감사합니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 주요업무: 기존 사이트(signyein.com) 주요업무 페이지 (업무 분야 6개 · 경영방침 3가지 · 제작과정 6단계) -->
+      <div class="tab-panel panel" role="tabpanel" id="panel-business" aria-labelledby="tab-business" tabindex="0" hidden>
+        <div class="text-box">
+          <h2>주요업무</h2>
+          <p class="lead">옥외광고, 인테리어, 일반인쇄, 판촉물, 차량광고(랩핑), 선거 홍보 디자인을 전문으로 하는 업체입니다. 자세한 사항은 전화 문의 주세요.</p>
+          <ul class="work-list">
+            <li>옥외광고</li>
+            <li>인테리어</li>
+            <li>일반인쇄</li>
+            <li>판촉물</li>
+            <li>차량광고(랩핑)</li>
+            <li>선거 홍보 디자인</li>
+          </ul>
+          <div class="sub-block">
+            <h3>경영방침</h3>
+            <ol class="num-list three">
+              <li class="num-card"><span class="num">01</span><div><div class="num-title">고객제일주의</div><div class="num-desc">고객이 사랑할</div></div></li>
+              <li class="num-card"><span class="num">02</span><div><div class="num-title">원칙중심경영</div><div class="num-desc">성실함이 근본</div></div></li>
+              <li class="num-card"><span class="num">03</span><div><div class="num-title">장인정신의 경영</div><div class="num-desc">끊임없는 자기발전</div></div></li>
+            </ol>
+          </div>
+          <div class="sub-block">
+            <h3>제작과정</h3>
+            <!-- 기존 사이트 문구. 맞춤법만 고침(보안→보완, 컨셉→콘셉트). 3·4단계 순서는 기존 사이트 그대로 -->
+            <ol class="num-list">
+              <li class="num-card"><span class="num">01</span><div><div class="num-title">개발의뢰</div><div class="num-desc">웹사이트/전화/방문 등을 통한 주문 및 계약체결</div></div></li>
+              <li class="num-card"><span class="num">02</span><div><div class="num-title">분석과 방향결정</div><div class="num-desc">의뢰업체의 성격, 마케팅 전략 등 검토, 경쟁사 분석 후 콘셉트 및 디자인 방향 결정</div></div></li>
+              <li class="num-card"><span class="num">03</span><div><div class="num-title">최종시안 디자인 결정</div><div class="num-desc">채택한 디자인 등 수정 및 보완 디자인 혹은 기타 출력물들이 실측 사이즈에 맞는지 검토 후 시공</div></div></li>
+              <li class="num-card"><span class="num">04</span><div><div class="num-title">시안작업</div><div class="num-desc">담당 디자이너와 상담 후 시안작업</div></div></li>
+              <li class="num-card"><span class="num">05</span><div><div class="num-title">제작시공</div><div class="num-desc">완성시안 제작</div></div></li>
+              <li class="num-card"><span class="num">06</span><div><div class="num-title">제작완료</div><div class="num-desc">시안에 따른 작업 완료</div></div></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- 보유장비: 기존 사이트(signyein.com) 보유장비 게시판의 장비 10개와 사진 -->
+      <div class="tab-panel panel" role="tabpanel" id="panel-equipment" aria-labelledby="tab-equipment" tabindex="0" hidden>
+        <div class="text-box">
+          <h2>보유장비</h2>
+          <ul class="equip-list">
+            <li><img src="images/equipment-cutter.jpg" alt="컷팅기" loading="lazy"><div class="name">컷팅기</div></li>
+            <li><img src="images/equipment-acrylic-engraver.jpg" alt="아크릴 조각기" loading="lazy"><div class="name">아크릴 조각기</div></li>
+            <li><img src="images/equipment-oil-printer.jpg" alt="오일 출력기" loading="lazy"><div class="name">오일 출력기</div></li>
+            <li><img src="images/equipment-solvent-spectra.jpg" alt="강솔벤기기(스펙트라헤드)" loading="lazy"><div class="name">보유 강솔벤기기(스펙트라헤드)</div></li>
+            <li><img src="images/equipment-banner-machine.jpg" alt="현수막기기" loading="lazy"><div class="name">보유 현수막기기</div></li>
+            <li><img src="images/equipment-solvent-printer.jpg" alt="강솔벤트출력기" loading="lazy"><div class="name">강솔벤트출력기</div></li>
+            <li><img src="images/equipment-image-printer.jpg" alt="실사이미지출력기" loading="lazy"><div class="name">실사이미지출력기</div></li>
+            <li><img src="images/equipment-large-printer.jpg" alt="실사출력기" loading="lazy"><div class="name">실사출력기</div></li>
+            <li><img src="images/equipment-oil-banner-printer.jpg" alt="오일현수막출력기" loading="lazy"><div class="name">오일현수막출력기</div></li>
+            <li><img src="images/equipment-laser.jpg" alt="레이저기기" loading="lazy"><div class="name">보유 레이저기기</div></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 증명서: 기존 사이트(signyein.com) 증명서 게시판 12개와 스캔 사진 -->
+      <div class="tab-panel panel" role="tabpanel" id="panel-certificate" aria-labelledby="tab-certificate" tabindex="0" hidden>
+        <div class="text-box">
+          <h2>증명서</h2>
+          <ul class="cert-list">
+            <li><img src="images/cert-display-stand.jpg" alt="전시대직접생산업체" loading="lazy"><div class="name">전시대직접생산업체</div></li>
+            <li><img src="images/cert-sticker-label.jpg" alt="스티커라벨직접생산업체" loading="lazy"><div class="name">스티커라벨직접생산업체</div></li>
+            <li><img src="images/cert-print.jpg" alt="인쇄물직접생산업체" loading="lazy"><div class="name">인쇄물직접생산업체</div></li>
+            <li><img src="images/cert-marking.jpg" alt="표시물직접생산업체" loading="lazy"><div class="name">표시물직접생산업체</div></li>
+            <li><img src="images/cert-placard.jpg" alt="현수막직접생산업체" loading="lazy"><div class="name">현수막직접생산업체</div></li>
+            <li><img src="images/cert-guide-board.jpg" alt="안내판직접생산업체" loading="lazy"><div class="name">안내판직접생산업체</div></li>
+            <li><img src="images/cert-ad-board.jpg" alt="광고판직접생산업체" loading="lazy"><div class="name">광고판직접생산업체</div></li>
+            <li><img src="images/cert-insurance.jpg" alt="보험가입증명서" loading="lazy"><div class="name">보험가입증명서</div></li>
+            <li><img src="images/cert-publisher.jpg" alt="출판사신고필증" loading="lazy"><div class="name">출판사신고필증</div></li>
+            <li><img src="images/cert-printer.jpg" alt="인쇄사신고필증" loading="lazy"><div class="name">인쇄사신고필증</div></li>
+            <li><img src="images/cert-outdoor-ad.jpg" alt="옥외광고업등록증" loading="lazy"><div class="name">옥외광고업등록증</div></li>
+            <li><img src="images/cert-factory.jpg" alt="공장등록증명서" loading="lazy"><div class="name">공장등록증명서</div></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 오시는길: 시안 그대로 -->
+      <div class="tab-panel panel" role="tabpanel" id="panel-location" aria-labelledby="tab-location" tabindex="0" hidden>
+        <div class="panel-grid">
+          <div class="map ph panel-wide">(이미지 자리: map.jpg)</div>
+          <div class="info">
+            <h2>오시는길</h2>
+            <div class="info-row"><div class="info-label">주소</div><div class="info-value">강원 춘천시 후석로462번길 34</div></div>
+            <div class="info-row"><div class="info-label">전화</div><div class="info-value">033-254-5422</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== 푸터 (공통) ===================== -->
+<footer class="footer">
+  <div class="footer-inner wrap">
+    <img class="footer-logo" src="images/logo.png" alt="예인디자인 Since 1995" width="126" height="40">
+    <address class="footer-info" style="font-style:normal">
+      <div><b>주소</b> 강원 춘천시 후석로462번길 34</div>
+      <div>
+        <span class="line"><b>전화</b> 033-254-5422</span><span class="sep"> · </span>
+        <span class="line"><b>팩스</b> 0505-115-5485</span><span class="sep"> · </span>
+        <span class="line"><b>이메일</b> signyein@hanmail.net</span>
+      </div>
+      <div>웹하드 정보는 전화로 안내합니다</div>
+    </address>
+  </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script src="js/tabs.js"></script>
+</body>
+</html>

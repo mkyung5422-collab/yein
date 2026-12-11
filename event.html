@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- 핀치줌을 막지 않도록 user-scalable, maximum-scale은 넣지 않음 -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이벤트 | 예인디자인</title>
+<meta name="claude:search" content="춘천 간판·인쇄 업체 예인디자인 리뉴얼 사이트의 이벤트 게시판 페이지 코딩본입니다. 이벤트 글 3개가 사진 카드로 놓여 있고, 정렬과 검색이 있습니다.">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/sub.css">
+<link rel="stylesheet" href="css/board.css">
+</head>
+<body data-page="event">
+
+<!-- ===================== 헤더 (공통) ===================== -->
+<header class="header" id="header">
+  <div class="header-inner wrap">
+    <a class="logo" href="index.html" aria-label="예인디자인 홈"><img src="images/logo.png" alt="예인디자인 Since 1995" width="151" height="48"></a>
+
+    <nav class="gnb" aria-label="상단 메뉴">
+      <ul class="gnb-list">
+        <li class="gnb-item">
+          <a class="gnb-top" href="about.html" data-page="about">회사소개</a>
+          <ul class="gnb-sub">
+            <li><a href="about.html#greeting">인사말</a></li>
+            <li><a href="about.html#business">주요업무</a></li>
+            <li><a href="about.html#equipment">보유장비</a></li>
+            <li><a href="about.html#certificate">증명서</a></li>
+            <li><a href="about.html#location">오시는길</a></li>
+          </ul>
+        </li>
+        <li class="gnb-item">
+          <a class="gnb-top" href="products.html" data-page="products">제품보기</a>
+          <ul class="gnb-sub">
+            <li><a href="products.html#sign">간판</a></li>
+            <li><a href="products.html#placard">현수막</a></li>
+            <li><a href="products.html#banner">배너</a></li>
+            <li><a href="products.html#picket">피켓</a></li>
+            <li><a href="products.html#board">현황판/게시판</a></li>
+            <li><a href="products.html#tinting">썬팅</a></li>
+            <li><a href="products.html#vehicle">차량광고</a></li>
+            <li><a href="products.html#print">인쇄물</a></li>
+            <li><a href="products.html#promotion">판촉물/선거홍보</a></li>
+            <li><a href="products.html#rental">임대제품</a></li>
+          </ul>
+        </li>
+        <li class="gnb-item">
+          <a class="gnb-top" href="proof.html" data-page="proof">시안확인</a>
+        </li>
+        <li class="gnb-item">
+          <a class="gnb-top" href="card-paper.html" data-page="card-paper">명함재질</a>
+          <ul class="gnb-sub">
+            <li><a href="card-paper.html#normal">일반 명함</a></li>
+            <li><a href="card-paper.html#import">수입지 명함</a></li>
+            <li><a href="card-paper.html#card">카드명함</a></li>
+          </ul>
+        </li>
+        <li class="gnb-item">
+          <a class="gnb-top" href="event.html" data-page="event">이벤트</a>
+        </li>
+        <li class="gnb-item">
+          <a class="gnb-top" href="community.html" data-page="community">커뮤니티</a>
+          <ul class="gnb-sub">
+            <li><a href="community.html#notice">공지사항</a></li>
+            <li><a href="community.html#archive">자료실</a></li>
+            <li><a href="community.html#online">온라인 접수</a></li>
+            <li><a href="community.html#qna">Q&amp;A</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+
+    <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="m-nav">
+      <svg class="icon-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B2F4E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B2F4E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <!-- PC 하위 메뉴 패널 바탕 -->
+  <div class="mega-bg" aria-hidden="true"></div>
+
+  <!-- 모바일 메뉴 -->
+  <nav class="m-nav" id="m-nav" aria-label="모바일 메뉴">
+    <ul>
+      <li><a href="about.html" data-page="about"><span class="label">회사소개</span><span class="arrow" aria-hidden="true">›</span></a></li>
+      <li><a href="products.html" data-page="products"><span class="label">제품보기</span><span class="arrow" aria-hidden="true">›</span></a></li>
+      <li><a href="proof.html" data-page="proof"><span class="label">시안확인</span><span class="arrow" aria-hidden="true">›</span></a></li>
+      <li><a href="card-paper.html" data-page="card-paper"><span class="label">명함재질</span><span class="arrow" aria-hidden="true">›</span></a></li>
+      <li><a href="event.html" data-page="event"><span class="label">이벤트</span><span class="arrow" aria-hidden="true">›</span></a></li>
+      <li><a href="community.html" data-page="community"><span class="label">커뮤니티</span><span class="arrow" aria-hidden="true">›</span></a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="event">
+
+  <!-- ===================== 페이지 타이틀 ===================== -->
+  <section class="page-title">
+    <div class="page-title-inner wrap"><h1>이벤트</h1></div>
+  </section>
+
+  <!-- ===================== 게시판: 기존 사이트 글 3개 그대로 (시안확인과 같은 사진 카드형) ===================== -->
+  <section>
+    <div class="board-inner wrap" data-board>
+      <div class="board-top">
+        <div class="board-count">전체 <b>3</b></div>
+        <label class="board-sort">정렬
+          <select class="field"><option value="new">최신순</option><option value="views">조회순</option></select></label>
+      </div>
+      <ul class="gallery" data-items aria-label="이벤트 목록">
+        <li class="g-card" data-title="맞춤형 컨설팅" data-author="예인" data-views="478"><div class="g-thumb"><img src="images/event-consulting.jpg" alt="맞춤형 컨설팅 이벤트 이미지" loading="lazy"></div><div class="g-body"><h3>맞춤형 컨설팅</h3><div class="g-meta">예인 · 2021.04.05 · 조회 478</div></div></li>
+        <li class="g-card" data-title="할인이벤트" data-author="예인" data-views="503"><div class="g-thumb"><img src="images/event-discount-1.jpg" alt="할인이벤트 이벤트 이미지" loading="lazy"></div><div class="g-body"><h3>할인이벤트</h3><div class="g-meta">예인 · 2021.04.05 · 조회 503</div></div></li>
+        <li class="g-card" data-title="할인이벤트" data-author="예인" data-views="535"><div class="g-thumb"><img src="images/event-discount-2.jpg" alt="할인이벤트 이벤트 이미지" loading="lazy"></div><div class="g-body"><h3>할인이벤트</h3><div class="g-meta">예인 · 2021.04.05 · 조회 535</div></div></li>
+      </ul>
+      <p class="board-empty" hidden>찾는 글이 없어요</p>
+      <nav class="pager" aria-label="쪽 번호"><a href="#" aria-current="page">1</a></nav>
+      <form class="board-search" role="search">
+        <div class="row">
+          <label class="sr-only" for="q-field">검색 범위</label>
+          <select class="field" id="q-field"><option value="all">전체</option><option value="title">제목</option><option value="author">작성자</option></select>
+          <label class="sr-only" for="q">검색어</label>
+          <input class="field" id="q" type="search" placeholder="검색어를 입력하세요">
+        </div>
+        <button class="btn" type="submit">검색</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== 푸터 (공통) ===================== -->
+<footer class="footer">
+  <div class="footer-inner wrap">
+    <img class="footer-logo" src="images/logo.png" alt="예인디자인 Since 1995" width="126" height="40">
+    <address class="footer-info" style="font-style:normal">
+      <div><b>주소</b> 강원 춘천시 후석로462번길 34</div>
+      <div>
+        <span class="line"><b>전화</b> 033-254-5422</span><span class="sep"> · </span>
+        <span class="line"><b>팩스</b> 0505-115-5485</span><span class="sep"> · </span>
+        <span class="line"><b>이메일</b> signyein@hanmail.net</span>
+      </div>
+      <div>웹하드 정보는 전화로 안내합니다</div>
+    </address>
+  </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script src="js/board.js"></script>
+</body>
+</html>

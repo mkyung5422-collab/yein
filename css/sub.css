@@ -1,0 +1,38 @@
+/* =========================================================
+   서브 페이지 공통 CSS — 페이지 타이틀 띠 · 탭 (회사소개 · 제품보기)
+   ========================================================= */
+
+/* 페이지 타이틀 (쿨그레이 띠) */
+.page-title { background: var(--gray); }
+.page-title-inner { padding: 72px 0 64px; }
+.page-title h1 { font-size: 40px; }
+
+/* 탭: 선택 = 딥블루 글자 + 버건디 밑줄 3px, 선택 안 됨 = 보조 글자색 */
+.tabs { display: grid; border-bottom: 1px solid var(--line); }
+.tab {
+  min-height: 60px; padding: 8px 4px; border: 0; margin-bottom: -1px;
+  border-bottom: 3px solid transparent;
+  background: var(--white); color: var(--sub);
+  font-size: 18px; line-height: 1.3; font-weight: 400;
+  transition: color var(--speed), border-color var(--speed), background-color var(--speed);
+}
+.tab:hover, .tab:active { color: var(--blue); }
+.tab[aria-selected="true"] { color: var(--blue); border-bottom-color: var(--burgundy); }
+.tab:focus-visible { outline-offset: -2px; }
+
+/* 굵은 글자만큼 자리를 미리 비워 둠 → 선택해서 굵어져도 폭이 그대로 */
+.tab-text { display: inline-grid; }
+.tab-text::after {
+  content: attr(data-text);
+  grid-area: 1 / 1; font-weight: 700; visibility: hidden; height: 0; overflow: hidden;
+}
+.tab-text > span { grid-area: 1 / 1; }
+.tab[aria-selected="true"] .tab-text > span { font-weight: 700; }
+
+.tab-panel[hidden] { display: none; }
+
+@media (max-width: 767px) {
+  .page-title-inner { width: 100%; padding: 40px 24px 36px; }
+  .page-title h1 { font-size: 30px; }
+  .tab { min-height: 52px; font-size: 16px; }
+}
